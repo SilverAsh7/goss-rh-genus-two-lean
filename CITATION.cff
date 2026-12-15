@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Goss's Riemann hypothesis for the full zeta function of curves of genus at most two over 𝔽₂"
+type: article
+authors:
+  - family-names: Baker
+    given-names: Dakota Charles
+doi: 10.5281/zenodo.25217861
+version: "1"
+date-released: 2026-12-14
+license: CC-BY-4.0
+repository-code: "https://github.com/SilverAsh7/goss-rh-genus-two-lean"

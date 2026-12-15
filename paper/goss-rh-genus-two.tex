@@ -1,0 +1,1881 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Goss's Riemann hypothesis for the full zeta function of curves of genus at most two over F2},
+  pdfauthor={Dakota Charles Baker}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{theorem}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Ki}{K_\infty}
+\newcommand{\Kh}{K_\infty^{1/P_h}}
+\newcommand{\Mv}{M^{\vee}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\Th}{\Theta}
+\newcommand{\vt}{\vartheta}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\divv}{div}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rank}{rank}
+
+\title[Goss's Riemann hypothesis in genus at most two over $\mathbb{F}_2$]{Goss's
+Riemann hypothesis for the full zeta function\\ of curves of genus at most two
+over $\mathbb{F}_2$}
+
+\author{Dakota Charles Baker}
+\email{dcb@dakotacharlesbaker.com}
+\date{Preprint, version 1, December 14, 2026}
+
+\subjclass[2020]{Primary 11M38; Secondary 11G20, 14H40, 11R58}
+\keywords{Goss zeta function, Riemann hypothesis in positive characteristic,
+Newton polygon, Jacobian, theta divisor, Lang isogeny, Verschiebung,
+supersingular curve}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a smooth projective geometrically connected curve over $\F_2$ of
+genus at most two, let $\infty$ be a rational point of $X$, and let $A$ be the
+ring of functions on $X$ regular away from $\infty$.  For $n\in\Z_2$ let
+$Z_n(u)=\sum_I\langle I\rangle^n u^{\deg I}$ be the Goss zeta function of $A$,
+summed over all nonzero ideals $I$ of $A$.  We prove that there is a number
+$N_X$ such that for every $n\in\Z_2$ all zeros of $Z_n$ except at most $N_X$
+of them, counted with multiplicity, are simple, have pairwise distinct absolute
+values and lie in an explicit finite purely inseparable extension of the
+completion of $\F_2(X)$ at $\infty$.  For ordinary curves this is contained in a theorem of
+Kramer-Miller and Upton, and the principal-ideal analogue at positive integers
+over prime fields in every genus is due to Qiu; the new cases are the
+non-ordinary curves, including those whose ring $A$ has class number greater
+than one, at every $2$-adic weight.
+
+In characteristic two the leading part of the class sum is a section on the
+Jacobian whose zero divisor is the pullback, by the Lang isogeny $1-F$, of a
+single translate of the theta divisor; the class roots are trivialized on the
+cover defined by the dual isogeny $1-V$.  In genus at most two the weights
+whose formal Frobenius orbit meets this divisor are classified: they occur
+for exactly one marked curve, $y^2+y=x^5+x+1$ with its point at infinity, at
+the weights $n=-3\cdot 2^r$.  At $n=-3$ the leading class sum vanishes
+identically and the Newton polygon shifts by one index,
+$v(C_{2+k}(-3))=2^{k+3}-3k-6$ for $k\ge 6$; this refutes a natural
+subcurvature estimate, and nine exceptional zeros suffice on this curve for
+every weight.  Over every prime field we show that the excess of the Newton
+ordinates over the genus-zero ordinates is either eventually constant or at
+least $\tfrac49$ of the preceding genus-zero ordinate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The Goss zeta function}
+Let $\F_q$ be a finite field of characteristic $p$, let $X/\F_q$ be a smooth
+projective geometrically connected curve of genus $g$, and let $\infty\in
+X(\F_q)$ be a rational point.  Let $K=\F_q(X)$, let $A$ be the ring of
+functions on $X$ regular away from $\infty$, let $\pi\in K$ be a uniformizer
+at $\infty$, and let $\Ki=\F_q((\pi))$, with valuation $v$ normalized by
+$v(\pi)=1$.  Goss attached to every nonzero ideal $I$ of $A$ a $1$-unit
+$\langle I\rangle$ in a finite extension of $\Ki$, extending the map $a\mapsto
+\pi^{\deg a}a/\mathrm{sgn}(a)$ on principal ideals, and defined the zeta
+function
+\begin{equation}\label{eq:zeta}
+Z_n(u)=\sum_{d\ge 0}C_d(n)\,u^d,\qquad
+C_d(n)=\sum_{\deg I=d}\langle I\rangle^{n},\qquad n\in\Z_p,
+\end{equation}
+the sum running over all nonzero ideals of $A$ of degree $d$
+\cite{Goss-book,Goss-RH}.
+In Goss's variables $(x,y)$ this is $\zeta_A(x,y)$ with $u=x^{-1}$ and
+$n=-y$.  For fixed $n$ the series $Z_n$ is entire in $u$, and its zeros are
+read from its Newton polygon.
+
+The analogue of the Riemann hypothesis concerns the absolute values of these
+zeros.  Wan proved that for $A=\F_p[\theta]$ the zeros are simple, lie in
+$\Ki$ and have distinct absolute values \cite{Wan}; Diaz-Vargas, Poonen and
+Sheats extended this to $\F_q[\theta]$ \cite{DiazVargas,Sheats}.
+Goss formulated the question for general $A$ \cite{Goss-RH}.  In positive
+genus finitely many exceptional zeros must be allowed; Example~\ref{ex:double}
+gives a double zero.  Böckle determined the zeros completely for the
+supersingular elliptic curve $y^2+y=x^3+x+1$ over $\F_2$, whose ring $A$ has
+class number one: the distribution agrees with that of the affine line except
+that the smallest absolute value occurs twice \cite{Boeckle}.
+
+\subsection{Prior results in positive genus}
+Two theorems govern this paper's place in the literature, and we state them
+plainly.
+
+\emph{Qiu's theorem.}  For the principal-ideal (Goss--Thakur) zeta function,
+the sum over the positive elements $a\in A_{+,d}$ of $a^n$ at a fixed positive
+integer $n$, Qiu proved in her thesis \cite[Theorem~3.1.1]{Qiu} the following:
+if $q=p$, in every genus, or if $q\ne p$ and $g\le (p+q)/2$, then the break
+points of the Newton polygon are the Weierstrass non-gaps $\varphi_i$, the
+slopes are given by greedy elements and increase strictly, and all zeros
+except the $\varphi_m$ zeros of lowest valuation ($m\le g$) are simple with
+pairwise distinct valuations.  \textbf{The principal-ideal version of the
+Riemann hypothesis in every genus over prime fields, at positive integers
+$n$, is therefore Qiu's.}  The Goss and the Goss--Thakur zeta functions agree
+exactly when $A$ has strict class number one \cite[\S3.6]{Qiu}.
+
+\emph{The theorem of Kramer-Miller and Upton.}  For every \emph{ordinary}
+curve, over any finite field and for any degree of $\infty$, Kramer-Miller
+and Upton determined the absolute values of all zeros of the full Goss zeta
+function, for every $y\in\Z_p$ \cite[Theorem~1.5]{KMU}.  When $\infty$ is
+rational their theorem says that exactly $g$ zeros have the smallest
+absolute value and all other zeros are simple with pairwise distinct
+absolute values.  For non-ordinary curves they state an expected form
+\cite[Remark~1.6]{KMU}.
+
+The present paper concerns the full zeta function \eqref{eq:zeta}, a sum
+over \emph{all} ideals, at \emph{every} weight $n\in\Z_2$.  What is new is
+the treatment of non-ordinary curves, including the class sum over an ideal
+class group of order greater than one, which is where the difficulty lies.
+For ordinary curves our Theorem~\ref{thm:main} is contained in
+\cite[Theorem~1.5]{KMU}, and in genus zero it is the theorem of Wan,
+Diaz-Vargas, Poonen and Sheats.
+
+\subsection{Main results}
+Put $h=\#\Pic^0_X(\F_q)$, the class number of $A$, and $P_h=p^{v_p(h)}$.
+Every $\langle I\rangle$ lies in $\Kh=\F_q((\pi^{1/P_h}))$
+(Section~\ref{sec:setting}), so the coefficients $C_d(n)$ do too.
+
+\begin{mainthm}[uniform eventual Riemann hypothesis]\label{thm:main}
+Let $X/\F_2$ be a smooth projective geometrically connected curve of genus
+$g\le 2$, with any rational marked point $\infty$.  There is a bound $N_X$,
+independent of $n\in\Z_2$, such that, ordering the zeros of $Z_n$ by
+increasing absolute value, all zeros after the first $N_X$ \textup{(}counted
+with multiplicity\textup{)} are simple, have pairwise distinct absolute
+values and belong to $\Kh$.
+
+A bound is supplied by Lemma~\ref{lem:uniform} and \eqref{eq:KX} in the
+non-resonant cases, by the sorted formula or the generic-class count in the
+elementary cases \textup{(}Section~\ref{sec:elementary}\textup{)}, and by
+$N_X=9$ on the resonant curve of Theorem~\ref{thm:resonant}.
+
+For infinite words $n$ in this genus range, the subcurvature estimate
+\textup{(}Definition~\ref{def:subcurv}\textup{)} holds except in the
+following case, up to marked isomorphism:
+\[
+X:\ y^2+y=x^5+x+1,\qquad \infty=O,\qquad n=-3\cdot 2^r\quad (r\ge 0),
+\]
+where $O$ is the point above $x=\infty$.  In that case the replacement
+formula is the Frobenius-scaled version of \eqref{eq:A}.
+\end{mainthm}
+
+Here a $2$-adic integer is an \emph{infinite word} if it has infinitely many
+nonzero binary digits, that is, if it is not a nonnegative integer.
+
+\begin{mainthm}[the resonant curve]\label{thm:resonant}
+On $X:\ y^2+y=x^5+x+1$ over $\F_2$, marked at its unique point $O$ above
+$x=\infty$, for every $n\in\Z_2$ all Newton edges of $Z_n$ after degree nine
+have horizontal length one.  Thus after at most nine zeros, counted with
+multiplicity, the zeros are simple, have distinct absolute values, and belong
+to $\F_2((\pi))$.  The subcurvature estimate, on the other hand, fails
+precisely at the infinite weights $n=-3\cdot 2^r$, $r\ge 0$.
+\end{mainthm}
+
+On this curve $h=3$ and the Jacobian is supersingular, so neither
+\cite{KMU} nor \cite{Qiu} applies to the full zeta function.  At $n=-3$,
+whose binary word is $1011111\cdots$, we find
+\begin{equation}\label{eq:A}
+v\bigl(C_{2+k}(-3)\bigr)=H_{k+1}(-3)+1=2^{k+3}-3k-6\qquad(k\ge 6),
+\end{equation}
+where $H_k$ is the genus-zero ordinate \eqref{eq:Hk}; the generic ordinate
+$H_k(-3)$ is replaced by the next one (Theorem~\ref{thm:ordinate}).
+
+The mechanism is the following dichotomy, valid for every curve over $\F_2$.
+Let $J$ be the Jacobian of $X$, $F$ and $V$ its Frobenius and Verschiebung,
+$M=1-F$ the Lang isogeny and $\Mv=1-V$ its dual.  An infinite binary word
+$n=\sum b_a2^a$ defines a formal point $Z(n)=\sum_a b_aF^a\iota(\Xi)$ of $J$
+near the origin, where $\iota(\Xi)$ is the Abel image of the generic point;
+put $W(n)=M(\Mv)^{-1}Z(n)$ (Section~\ref{subsec:formal}).
+
+\begin{mainthm}[binary subcurvature dichotomy]\label{thm:dichotomy}
+Let $X/\F_2$ be a marked curve of genus $g\ge 1$, and let $\Th_*$ be the
+translate of the theta divisor of Theorem~\ref{thm:duallang}.  For every
+infinite binary word $n$ exactly one of the following holds.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $W(n)\notin\Th_*$.  Then $v(C_{g+k}(n))=H_k(n)+E_X(n)$ for all large
+$k$, for a finite constant $E_X(n)\ge 0$.  In particular the subcurvature
+estimate holds, and so does the eventual Riemann hypothesis for $Z_n$.
+\item $W(n)\in\Th_*$.  Then $v(C_{g+k}(n))-H_k(n)\ge\lambda_{k+1}-\lambda_k$
+for all large $k$, where $\lambda_1<\lambda_2<\cdots$ are the nonzero binary
+digits of $n$, read as powers of two.  In particular the subcurvature
+estimate fails at every sufficiently large index.  In this case the word of
+$n$ is eventually periodic.
+\end{enumerate}
+\end{mainthm}
+
+Over an arbitrary prime field a weaker but uniform statement holds without
+any geometry.
+
+\begin{mainthm}[prime-field gap dichotomy]\label{thm:prime}
+Let $q=p$ be prime, let $X/\F_p$ be a curve with a rational point $\infty$,
+and let $n\in\Z_p$ be an infinite word.  The normalized limiting class
+expression $\cT(n)$ of \eqref{eq:primelimit} exists.  If $\cT(n)\ne0$, the
+excess $v(C_{g+k}(n))-H_k(n)$ is eventually constant.  If $\cT(n)=0$, the
+excess is at least $\tfrac49H_{k-1}(n)$ for every sufficiently large $k$, and
+at least $\tfrac12H_{k-1}(n)$ when $p=2$.  In particular there is no
+intermediate regime in which cancellation makes the excess unbounded but
+still $o(H_{k-1}(n))$.
+\end{mainthm}
+
+\subsection{The subcurvature estimate and its failure}
+For $q=2$ the excess $e_k(n)=v(C_{g+k}(n))-H_k(n)$ is nonnegative, and the
+genus-zero ordinates have second differences
+$H_{k+1}-2H_k+H_{k-1}=\lambda_{k+1}>H_{k-1}$.  So the eventual Riemann
+hypothesis would follow from an estimate $e_k(n)<\tfrac13H_{k-1}(n)$ for all
+large $k$ (Proposition~\ref{prop:sufficient}).  Theorem~\ref{thm:dichotomy}
+shows that this estimate holds exactly off one fixed divisor, and
+Theorem~\ref{thm:resonant} shows that the divisor is met.  The estimate is
+therefore not a route to the Riemann hypothesis in general, although in
+genus at most two the Riemann hypothesis itself survives
+(Theorem~\ref{thm:main}).  By Theorem~\ref{thm:prime}, no smaller fraction in
+place of $\tfrac13$ changes this.
+
+\subsection{Organization}
+Section~\ref{sec:setting} fixes conventions and the class coordinates.
+Section~\ref{sec:binary} computes the leading class sums over $\F_2$.
+Section~\ref{sec:duallang} constructs the dual Lang divisor and proves
+Theorem~\ref{thm:dichotomy} except for its periodicity clause, which is
+proved in Section~\ref{sec:periodic}.  Sections~\ref{sec:resonant}
+and~\ref{sec:near} treat the resonant curve, and Section~\ref{sec:count}
+proves Theorem~\ref{thm:resonant}.  Section~\ref{sec:genus2} proves
+Theorem~\ref{thm:main}, and Section~\ref{sec:prime} proves
+Theorem~\ref{thm:prime}.
+
+\begin{example}\label{ex:double}
+Let $X:\ y^2+y=x^3+x+1$ over $\F_2$, marked at its point at infinity.  Then
+$X(\F_2)=\{\infty\}$, so $h=1$, and every ideal of degree $d$ is $(f)$ for a
+unique $f\in A$ with pole order $d$ at $\infty$.  There is no such $f$ of
+degree one; in degree two they are $x$ and $x+1$; for $d\ge3$ they form an
+affine space of dimension $d-1\ge2$ over $\F_2$, whose elements sum to zero.
+Since the residue field is $\F_2$, $\langle(f)\rangle=\pi^{\deg f}f$, so at
+$n=1$ we get $C_2(1)=\pi^2(x+x+1)=\pi^2$ and $C_d(1)=0$ for $d\ne0,2$, and
+$Z_1(u)=1+\pi^2u^2=(1+\pi u)^2$.
+\end{example}
+
+\section{Setting and class coordinates}\label{sec:setting}
+
+\subsection{Conventions}
+Throughout, $X$, $\infty$, $K$, $A$, $\pi$, $\Ki$ and $v$ are as in the
+introduction, and $q=p$ is prime from Section~\ref{sec:binary} on (and
+$q=2$ until Section~\ref{sec:prime}).  Let $J=\Pic^0_X$ be the Jacobian,
+$H=J(\F_q)$, $h=\#H$ and $P_h=p^{v_p(h)}$.  Since $\infty$ is rational,
+$D\mapsto D-(\deg D)\infty$ identifies the class group of $A$ with $H$.  Let
+$\iota:X\to J$, $P\mapsto[P-\infty]$, be the Abel map based at $\infty$, and
+let $\Xi\in X(K)\subset X(\Ki)$ be the generic point.  As a $\Ki$-point,
+$\Xi$ reduces to $\infty$, so $\iota(\Xi)$ is a point of the formal group
+$\widehat J$ of $J$ at the origin.
+
+\subsection{Goss's ideal units}
+The residue field of $\Ki$ is $\F_q$.  Every $a\in\Ki^\times$ is uniquely
+$a=\zeta\pi^{-\deg a}w$ with $\zeta\in\F_q^\times$ and $w$ a $1$-unit; for a
+principal ideal $(a)$ of $A$ put $\langle(a)\rangle=w$, the normalization by
+the sign $\zeta$ being part of the choice of $\pi$.  For an arbitrary nonzero
+ideal $I$, the ideal $I^h$ is principal, and $\langle I\rangle$ is the unique
+$1$-unit $h$-th root of $\langle I^h\rangle$ in $\Kh$: the prime-to-$p$ part of
+the root is unique in the $1$-units of $\Ki$, and the $P_h$-th root is
+purely inseparable.  The $1$-units of the complete field $\Kh$ form a
+$\Z_p$-module, so $\langle I\rangle^n$ is defined for $n\in\Z_p$.
+
+\subsection{Class coordinates}
+Choose divisors $D$ of degree $0$ supported away from $\infty$ representing
+the $h$ classes of $H$, and functions $\alpha_D\in K$ with
+\[
+\divv(\alpha_D)=hD,\qquad \alpha_D(\infty)=1 ,
+\]
+and let $\gamma_D\in\Kh$ be the $1$-unit $h$-th root of $\alpha_D$.  An
+ideal $I$ of degree $d$ in the class of $D$ corresponds to an effective
+divisor $E=D+d\infty+\divv(f)$ supported away from $\infty$, with $f\in
+L(D+d\infty)$ of pole order exactly $d$ at $\infty$; if $q=2$, $f$ is unique,
+and in general it is unique up to $\F_q^\times$, and we normalize it to be
+monic.  Then $I^h=(\alpha_Df^h)$, and uniqueness of $1$-unit roots gives
+\begin{equation}\label{eq:unit}
+\langle I\rangle=\pi^d\gamma_D f .
+\end{equation}
+Choose a nested monic basis $f_{D,0},f_{D,1},\dots$ of the spaces
+$L(D+m\infty)$, $m\ge0$, with pole orders $a_{D,0}<a_{D,1}<\cdots$.  By
+Riemann--Roch, $a_{D,i}\le g+i$ for all $i$ and $a_{D,i}=g+i$ for $i\ge g$.
+Put
+\[
+\delta_{D,i}=g+i-a_{D,i}\ge0,\qquad \delta_{D,i}=0\ (i\ge g).
+\]
+For $k\ge g$ and $d=g+k$ the monic functions of pole order $d$ in
+$L(D+d\infty)$ are exactly
+\begin{equation}\label{eq:monics}
+f_{D,k}+\sum_{i<k}t_if_{D,i},\qquad t_i\in\F_q .
+\end{equation}
+Write $C_{D,d}(n)$ for the sum of $\langle I\rangle^n$ over the ideals of
+degree $d$ in the class of $D$, so that $C_d(n)=\sum_DC_{D,d}(n)$.
+
+\subsection{The digit expansion}\label{subsec:digits}
+Write $n\in\Z_p$ in base $p$ and regard a digit $c$ at position $j$ as $c$
+\emph{atoms} of value $p^j$.  For $k\ge g$ put
+$u_{D,i}=\pi^{d}\gamma_Df_{D,i}$ for $i\le k$, so that $u_{D,k}$ is a $1$-unit
+and $v(u_{D,i})=k-i+\delta_{D,i}$ for $i<k$.  By \eqref{eq:unit} and
+\eqref{eq:monics}, $\langle I\rangle=u_{D,k}+\sum_{i<k}t_iu_{D,i}$, and
+\[
+\langle I\rangle^n=\prod_{\text{atoms }\lambda}
+\Bigl(u_{D,k}^{\lambda}+\sum_{i<k}t_iu_{D,i}^{\lambda}\Bigr),
+\]
+because $\lambda$ is a power of $p$ and $t_i^\lambda=t_i$.  Expanding the
+product assigns each atom to a \emph{bin} $i\in\{0,\dots,k\}$; bins $i<k$ are
+\emph{required} and bin $k$ is the \emph{residual} bin.  The variable $t_i$
+then occurs to the power $m_i$, the number of atoms in bin $i$, and
+$\sum_{t\in\F_q}t^{m}=-1$ if $m>0$ and $(q-1)\mid m$, and $0$ otherwise.  Only
+finitely many atoms can lie in required bins in a term of bounded valuation,
+so the expansion converges, and
+\begin{equation}\label{eq:allocation}
+C_{D,g+k}(n)=\sum_{\mathbf a}\kappa_{\mathbf a}\,u_{D,k}^{\,n-|\mathbf a|}
+\prod_{i<k}u_{D,i}^{\,a_i},
+\end{equation}
+where $\mathbf a$ runs over the allocations in which every required bin
+receives a positive multiple of $q-1$ atoms, $a_i$ is the total value of the
+atoms in bin $i$, $|\mathbf a|=\sum_{i<k}a_i$, and $\kappa_{\mathbf a}\in\F_p$
+is a product of the signs $-1$ and of multinomial coefficients, which are
+nonzero modulo $p$ because each digit is at most $p-1$ (Lucas).  A term has
+valuation $\sum_{i<k}(k-i+\delta_{D,i})a_i$, which is at least the
+\emph{genus-zero cost} $W_k(\mathbf a)=\sum_{i<k}(k-i)a_i$.  Put
+\begin{equation}\label{eq:Hk}
+H_k(n)=\min_{\mathbf a}W_k(\mathbf a)\in\Z_{\ge0}\cup\{\infty\},
+\end{equation}
+the minimum being $+\infty$ when there is no allocation.  Then
+\begin{equation}\label{eq:lower}
+v\bigl(C_{g+k}(n)\bigr)\ge H_k(n)\qquad(k\ge g).
+\end{equation}
+In particular $Z_n$ is entire: $H_k(n)$ grows at least exponentially in $k$
+when finite (Lemma~\ref{lem:sorting}), and $Z_n$ is a polynomial when $n$ is
+a nonnegative integer.
+
+\subsection{Newton polygons}
+For an entire power series $\sum c_du^d$ over a complete discretely valued
+field, with $c_0=1$, the horizontal lengths of the edges of the lower convex
+hull of the points $(d,v(c_d))$ count the zeros with the corresponding
+absolute value, with multiplicity; an edge of horizontal length one
+contributes one simple zero, which lies in the coefficient field because the
+residual equation is linear.
+We apply this over $\Kh$.  We say that $Z_n$ satisfies the \emph{eventual
+Riemann hypothesis} if all edges of its Newton polygon after some degree have
+horizontal length one; then all but finitely many zeros are simple, have
+pairwise distinct absolute values and lie in $\Kh$.
+
+\begin{lemma}[late vertices]\label{lem:vertices}
+Let $(v_d)_{d\ge0}$ be the ordinates of an entire series with $v_d\ge0$ for
+all $d$.  Suppose that for some $d_0$ and every $d\ge d_0$ with $v_{d+1}<\infty$
+one has $v_{d+1}-2v_d+v_{d-1}>0$ and $v_{d+1}-v_d>v_d/2$, all these ordinates
+being finite.  Then every point $(d,v_d)$ with $d\ge d_0$ and $v_d<\infty$ is a
+vertex of the Newton polygon, and all edges beyond degree $d_0$ have horizontal
+length one.
+\end{lemma}
+
+\begin{proof}
+The late points form a strictly convex sequence, so the smallest slope from
+$(d,v_d)$ to a later point is $v_{d+1}-v_d$.  A secant from an earlier point
+$(j,v_j)$ with $j\le d-2$ has slope at most $v_d/(d-j)\le v_d/2$, since
+$v_j\ge0$; the secant from $(d-1,v_{d-1})$ has slope $v_d-v_{d-1}<v_{d+1}-v_d$.
+So $(d,v_d)$ is a vertex.  A last point of a polynomial is a vertex.
+\end{proof}
+
+\subsection{The subcurvature estimate}
+Let $q=2$.  The atoms of $n$ are then its nonzero binary digits, listed in
+increasing order as $\lambda_1<\lambda_2<\cdots$ (finitely many if $n\ge0$),
+and we put $n_k=\lambda_1+\dots+\lambda_k$.
+
+\begin{definition}\label{def:subcurv}
+For $k\ge g$ with $H_k(n)<\infty$ the \emph{excess} is
+$e_k(n)=v(C_{g+k}(n))-H_k(n)\in[0,\infty]$.  The marked curve $(X,\infty)$
+satisfies the \emph{subcurvature estimate} at $n$ if there is $k_0$ such that
+\[
+e_k(n)<B_k(n):=\max\bigl(1,\lfloor H_{k-1}(n)/3\rfloor\bigr)
+\]
+for every $k\ge k_0$ with $H_k(n)<\infty$.
+\end{definition}
+
+\begin{proposition}\label{prop:sufficient}
+If $(X,\infty)$ over $\F_2$ satisfies the subcurvature estimate at $n$, then
+$Z_n$ satisfies the eventual Riemann hypothesis.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:sorting} below, $H_{k+1}-2H_k+H_{k-1}=\lambda_{k+1}$ and
+$\lambda_{k+1}>H_{k-1}$.  With $v_{g+k}=H_k+e_k$ and $0\le e_k<H_{k-1}/3$
+\textup{(}for $H_{k-1}\ge3$\textup{)} for large $k$, the second difference at
+$g+k$ exceeds $\lambda_{k+1}-\tfrac23H_{k-1}>0$, and
+$v_{g+k+1}-v_{g+k}\ge H_{k+1}-H_k-H_{k-1}/3=n_{k+1}-H_{k-1}/3$, while
+$v_{g+k}/2<(H_k+H_{k-1}/3)/2$.  Since $n_{k+1}=n_k+\lambda_{k+1}$ and
+$H_k=H_{k-1}+n_k$, the required inequality follows from
+$\lambda_{k+1}>H_{k-1}$ and $n_k\ge0$.  Lemma~\ref{lem:vertices} applies.
+\end{proof}
+
+\section{Binary class sums}\label{sec:binary}
+
+In this section $q=2$, $g\ge0$ and $k\ge g$.  Over $\F_2$ every required bin
+must receive at least one atom, and all coefficients $\kappa_{\mathbf a}$ in
+\eqref{eq:allocation} equal $1$.
+
+\begin{lemma}[sorting]\label{lem:sorting}
+If $n$ has at least $k$ atoms, the minimum $H_k(n)$ is attained by exactly one
+allocation, the one that puts $\lambda_{i+1}$ alone in bin $i$ for $i<k$, and
+\begin{equation}\label{eq:Hbinary}
+H_k(n)=\sum_{j=1}^k(k-j+1)\lambda_j,\qquad H_k-H_{k-1}=n_k,\qquad
+H_{k+1}-2H_k+H_{k-1}=\lambda_{k+1}.
+\end{equation}
+Every other allocation $\mathbf a$ whose required bins do not consist of
+exactly the atoms $\lambda_1,\dots,\lambda_k$ satisfies
+$W_k(\mathbf a)\ge H_k+\lambda_{k+1}-\lambda_k$.  Moreover
+$H_{k-1}<4\lambda_{k-1}\le\lambda_{k+1}$ and $H_{k-1}<2\lambda_k$.
+\end{lemma}
+
+\begin{proof}
+In an allocation $\mathbf a$ choose in each required bin $i$ its largest atom
+$r_i$; these are $k$ distinct atoms and $a_i\ge r_i$, with equality only if
+bin $i$ has one atom.  Let $r_{(1)}<\dots<r_{(k)}$ be the $r_i$ in increasing
+order, so $r_{(j)}\ge\lambda_j$.  The costs $k-i$ of the bins are distinct, so
+by the rearrangement inequality
+\[
+W_k(\mathbf a)\ge\sum_ic_ir_i\ge\sum_{j=1}^k(k-j+1)r_{(j)}\ge
+\sum_{j=1}^k(k-j+1)\lambda_j ,
+\]
+where $c_i=k-i$; equality throughout forces one atom per bin, $r_{(j)}=
+\lambda_j$, and the antisorted pairing.  If the required atoms are not
+exactly $\lambda_1,\dots,\lambda_k$, some required bin contains an atom
+$\lambda_j$ with $j>k$, so $r_{(k)}\ge\lambda_{k+1}$ and the last term, of
+weight one, gains at least $\lambda_{k+1}-\lambda_k$.  The identities in
+\eqref{eq:Hbinary} follow from the formula.  Finally $\lambda_j\le
+2^{-(k-1-j)}\lambda_{k-1}$ for $j\le k-1$, so $H_{k-1}<\lambda_{k-1}
+\sum_{i\ge0}(i+1)2^{-i}=4\lambda_{k-1}$, and $4\lambda_{k-1}\le2\lambda_k\le
+\lambda_{k+1}$.
+\end{proof}
+
+\subsection{The leading determinant}
+Let $n$ have at least $k$ atoms $\lambda_j=2^{e_j}$, and let
+$P_j=F_X^{e_j}\Xi$, so that $f(P_j)=f^{\lambda_j}$ for $f\in K$.  Put
+\begin{equation}\label{eq:det}
+A_{D,k}=\pi^{(g+k)n_k}\gamma_D^{\,n_k}\det\bigl(f_{D,i}(P_j)\bigr)_{1\le j\le
+k,\ 0\le i<k}.
+\end{equation}
+At the finite weight $n_k$ there are exactly $k$ atoms and $k$ required bins,
+so every allocation puts one atom in each required bin and none in the
+residual bin; in characteristic two the resulting sum over bijections is the
+determinant.  Hence
+\begin{equation}\label{eq:prefix}
+C_{D,g+k}(n_k)=A_{D,k},\qquad C_{g+k}(n_k)=\sum_DA_{D,k}.
+\end{equation}
+The pole orders $a_{D,i}$ and the atoms $\lambda_j$ are strictly increasing,
+so among the terms $\prod_jf_{D,\sigma(j)}^{\lambda_j}$ of the determinant the
+one with $\sigma(j)=j-1$ has strictly the least valuation.  Therefore
+\begin{equation}\label{eq:vA}
+v(A_{D,k})=H_k(n)+\Delta_D(n),\qquad
+\Delta_D(n)=\sum_{i<g}\delta_{D,i}\lambda_{i+1}.
+\end{equation}
+
+\begin{lemma}[stable class units]\label{lem:stable}
+Let $n$ be an infinite binary word and put
+$E_{D,k}=\pi^{-H_k(n)}\gamma_D^{-n_k}A_{D,k}\in\Ki$.  For $k\ge g$,
+\[
+v(E_{D,k+1}-E_{D,k})\ge\lambda_{k+1}-\lambda_k ,
+\]
+so $E_{D,k}$ converges to some $E_D(n)\in\Ki$ with $v(E_D(n)-E_{D,k})\ge
+\lambda_{k+1}-\lambda_k$ and $v(E_D(n))=\Delta_D(n)$.  Moreover
+\begin{equation}\label{eq:congruence}
+\pi^{-H_k(n)}C_{g+k}(n)\equiv\cT(n):=\sum_D\gamma_D^{\,n}E_D(n)
+\pmod{\{v\ge\lambda_{k+1}-\lambda_k\}}\qquad(k\ge g).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Note that $E_{D,k}=\pi^{(g+k)n_k-H_k}\det(f_{D,i}^{\lambda_j})$ lies in $\Ki$,
+and $v(E_{D,k})=\Delta_D$ by \eqref{eq:vA}.
+
+\emph{The coefficient.}  In \eqref{eq:allocation} at the weight $n$, the
+allocations whose required bins hold exactly $\lambda_1,\dots,\lambda_k$
+contribute $u_{D,k}^{\,n-n_k}A_{D,k}$, and by Lemma~\ref{lem:sorting} every
+other allocation contributes valuation at least $H_k+\lambda_{k+1}-\lambda_k$
+(pole defects only increase valuations).  Write $u_{D,k}^{\,n-n_k}=
+\gamma_D^{\,n-n_k}w$ with $w=(\pi^{g+k}f_{D,k})^{n-n_k}$; since $\pi^{g+k}f_{D,k}$
+is a $1$-unit and $n-n_k$ is a sum of atoms $\ge\lambda_{k+1}$, $w\equiv1$
+modulo $\pi^{\lambda_{k+1}}$.  Hence
+\[
+C_{D,g+k}(n)=\gamma_D^{\,n}\pi^{H_k}\bigl(E_{D,k}\,w+O(\lambda_{k+1}-\lambda_k)
+\bigr)=\gamma_D^{\,n}\pi^{H_k}\bigl(E_{D,k}+O(\lambda_{k+1}-\lambda_k)\bigr),
+\]
+where $O(c)$ denotes an element of valuation at least $c$ and $\gamma_D^n$ is
+a unit.
+
+\emph{The comparison of $E_{D,k+1}$ with $E_{D,k}$.}  Expand the
+$(k+1)\times(k+1)$ determinant of $E_{D,k+1}$ over bijections $\sigma$.  The
+terms with $\sigma(k+1)=k$ give $f_{D,k}^{\lambda_{k+1}}$ times the $k\times k$
+determinant, and since $H_{k+1}-H_k=n_{k+1}$ and $a_{D,k}=g+k$ their
+normalized sum is $E_{D,k}(\pi^{g+k}f_{D,k})^{\lambda_{k+1}}=E_{D,k}(1+
+O(\lambda_{k+1}))$.  For a bijection $\sigma$ with $\sigma(k+1)=i<k$, let
+$j_0=\sigma^{-1}(k)\le k$ and let $\tau$ be $\sigma$ with the values at $j_0$
+and $k+1$ exchanged.  Then
+\[
+\sum_ja_{D,\tau(j)}\lambda_j-\sum_ja_{D,\sigma(j)}\lambda_j=
+(a_{D,k}-a_{D,i})(\lambda_{k+1}-\lambda_{j_0})\ge\lambda_{k+1}-\lambda_k ,
+\]
+and $\sum_ja_{D,\tau(j)}\lambda_j\le\sum_ja_{D,j-1}\lambda_j$.  So the
+normalized term of $\sigma$ has valuation at least
+$\Delta_D+\lambda_{k+1}-\lambda_k$.  This gives the stated bound.  The bounds
+$\lambda_{k+1}-\lambda_k$ are nondecreasing and tend to infinity, so
+$(E_{D,k})$ converges, with the stated rate; since $\Delta_D(n)$ does not
+depend on $k\ge g$ and the rate exceeds it for large $k$, $v(E_D)=\Delta_D$.
+Combining with the first part gives \eqref{eq:congruence}.
+\end{proof}
+
+\begin{corollary}\label{cor:twoways}
+Let $n$ be an infinite binary word and $g\ge0$.
+If $\cT(n)\ne0$ then $v(C_{g+k}(n))=H_k(n)+v(\cT(n))$ for all large $k$.  If
+$\cT(n)=0$ then $v(C_{g+k}(n))-H_k(n)\ge\lambda_{k+1}-\lambda_k$ for all
+$k\ge g$, and in particular this excess exceeds $\tfrac12H_{k-1}(n)$, so the
+subcurvature estimate fails at every $k\ge g$ with $H_{k-1}(n)\ge3$.
+\end{corollary}
+
+\begin{proof}
+Immediate from \eqref{eq:congruence}, with $\lambda_{k+1}-\lambda_k\ge
+\lambda_k>\tfrac12H_{k-1}$ by Lemma~\ref{lem:sorting}.
+\end{proof}
+
+\section{The dual Lang divisor}\label{sec:duallang}
+
+In this section $q=2$ and $g\ge1$.
+
+\subsection{Facts from the theory of Jacobians}
+Put $\Th=\{Z\in J:\ \ell((g-1)\infty-Z)>0\}$ and $\Th_D=\Th+D$ for $D\in J$;
+$\Th_D$ depends only on the class of $D$ and is defined over $\F_2$ when $D$
+is.  We use the following standard facts \cite{Mumford-AV,Milne-JV}.
+\begin{enumerate}[label=(J\arabic*)]
+\item $\Th$ is a theta divisor: $\cO(\Th)$ defines a principal polarization
+$\lambda:J\to\widehat J$, and $h^0(\cO(\Th))=1$.  For an isogeny $a$ of $J$,
+the polarization map of $a^*\cO(\Th)$ is $\widehat a\lambda a$.  Two line
+bundles with the same polarization map differ by an element of
+$\Pic^0(J)$, and every effective divisor whose polarization map is $\lambda$
+is a translate of $\Th$.  A translate $\Th+x$ equals $\Th$ only for $x=0$.
+\item $\cO(\Th_D-\Th)$ lies in $\Pic^0(J)$ and corresponds to $\pm\lambda(D)$
+under $\lambda$; in particular $\Th_D$ and $\Th_{D'}$ are linearly equivalent
+only if $D=D'$.
+\item Under $\lambda$, the dual of the Frobenius $F$ of $J/\F_2$ is the
+Verschiebung $V$, and $FV=VF=2$.  Hence the dual of the Lang isogeny $M=1-F$
+is $\Mv=1-V$, and pullback by $\Mv$ acts on $\Pic^0(J)\cong J$ as $M$.  The
+isogeny $M$ is étale with kernel $H=J(\F_2)$; $\ker\Mv$ is the Cartier dual
+of the constant group $H$, a diagonalizable group scheme of order $h$, which
+is étale if $h$ is odd.
+\item \emph{Evaluation determinants.}  For $k\ge g$ and a divisor $D$ of degree
+$0$, the determinant $\det(f_{D,i}(P_j))_{j,i}$ of a basis of
+$L(D+(g+k-1)\infty)$, viewed as a section of $\boxtimes_j\cO(D+(g+k-1)\infty)$
+on $X^k$, has zero divisor $\sigma_k^*\Th_D+\mathfrak D_k$, where
+$\sigma_k(P_1,\dots,P_k)=\sum_j\iota(P_j)$ and $\mathfrak D_k$ is an effective
+divisor supported on the big diagonals that does not depend on $D$.
+\end{enumerate}
+For (J4) note that the determinant vanishes at $(P_j)$ exactly when some
+nonzero $f\in L(D+(g+k-1)\infty)$ vanishes at all $P_j$, that is, when the
+degree $g-1$ class $D+(g-1)\infty-\sum_j\iota(P_j)$ is effective, that is,
+when $\sigma_k(P)\in\Th_D$.
+
+\subsection{The theta ratios}
+Fix a reference class $B\in H$.  By (J2), $h(\Th_D-\Th_B)$ is principal for
+$D\in H$; since $\F_2^\times=1$ there is a unique $R_D\in\F_2(J)$ with
+\[
+\divv(R_D)=h(\Th_D-\Th_B).
+\]
+
+\begin{lemma}\label{lem:thetaratio}
+For $k\ge g$ and every binary word with at least $k$ atoms,
+$Z_k:=\sum_{j\le k}\iota(P_j)\notin\Th_B\cup\Th_D$ and
+\[
+\Bigl(\frac{A_{D,k}}{A_{B,k}}\Bigr)^h=R_D(Z_k).
+\]
+\end{lemma}
+
+\begin{proof}
+On $X^k$ consider the rational function
+$\Psi=(\delta_D/\delta_B)^h\prod_j(\alpha_D/\alpha_B)(P_j)$, where
+$\delta_D=\det(f_{D,i}(P_j))$.  By (J4), $\divv(\delta_D)=\sigma_k^*\Th_D+
+\mathfrak D_k-\sum_j\mathrm{pr}_j^*(D+(g+k-1)\infty)$, so
+\[
+\divv(\Psi)=h\,\sigma_k^*(\Th_D-\Th_B)-h\sum_j\mathrm{pr}_j^*(D-B)+
+\sum_j\mathrm{pr}_j^*(hD-hB)=\divv(\sigma_k^*R_D).
+\]
+So $\Psi/\sigma_k^*R_D$ is a nonzero constant on the geometrically connected
+projective variety $X^k$, defined over $\F_2$, hence equal to $1$.  At the
+point $(P_1,\dots,P_k)$, whose coordinates are distinct, $\delta_D$ and
+$\delta_B$ are nonzero by \eqref{eq:vA}, so $Z_k\notin\Th_D\cup\Th_B$, and
+$\prod_j\alpha_D(P_j)=\alpha_D^{n_k}=\gamma_D^{hn_k}$.  Evaluating $\Psi$ there
+gives the claim.
+\end{proof}
+
+\subsection{Trivializing the class roots}
+By (J3), $(\Mv)^*(\Th_D-\Th_B)$ is linearly equivalent to zero for $D\in H$,
+because $M(D-B)=0$.  As $\F_2^\times=1$ there is a unique $r_D\in\F_2(J)$ with
+\begin{equation}\label{eq:rD}
+\divv(r_D)=(\Mv)^*(\Th_D-\Th_B),\qquad r_B=1,\qquad r_D^h=R_D\circ\Mv .
+\end{equation}
+
+\begin{lemma}\label{lem:independent}
+The functions $r_D$, $D\in H$, are linearly independent over $\overline\F_2$.
+\end{lemma}
+
+\begin{proof}
+Let $G=\ker\Mv$.  For a point $\gamma$ of $G$ with values in any
+$\F_2$-algebra, translation by $\gamma$ preserves the divisor of $r_D$, so
+$r_D(z+\gamma)/r_D(z)$ is an invertible function on $J\times G$, hence a
+unit of $\cO(G)$; the cocycle identity makes it a character $\chi_D$ of $G$.
+If $\chi_D=\chi_{D'}$ then $r_D/r_{D'}$ is $G$-invariant and equals
+$\rho\circ\Mv$ for a rational function $\rho$ with $\divv(\rho)=\Th_D-
+\Th_{D'}$, so $D=D'$ by (J2).  Distinct characters of the diagonalizable
+group $G$ are linearly independent in $\cO(G)\otimes\overline{\F_2(J)}$.  If
+$\sum_Dc_Dr_D=0$ with $c_D\in\overline\F_2$, translating by the universal
+point of $G$ gives $\sum_D c_Dr_D\otimes\chi_D=0$, hence $c_Dr_D=0$ for all
+$D$.
+\end{proof}
+
+\begin{theorem}[dual Lang divisor]\label{thm:duallang}
+Put $\cS=\divv\bigl(\sum_{D\in H}r_D\bigr)+(\Mv)^*\Th_B$.  Then $\cS$ is a
+nonzero effective divisor on $J$ defined over $\F_2$, independent of the
+choice of $B$, and there is an effective divisor $\Th_*$ on $J$, defined over
+$\F_2$ and a translate of $\Th$, such that
+\[
+\cS=M^*\Th_* .
+\]
+If the set $\{\Th_D: D\in H\}$ is stable under $[-1]$, then $\Th_*$ is
+symmetric.  In particular, if $h$ is odd and $\{\Th_D\}$ is the set of
+$H$-translates of a symmetric $\F_2$-rational theta divisor $\Th_0$, then
+$\Th_*=\Th_0$.
+\end{theorem}
+
+\begin{proof}
+Since $\divv(r_D)+(\Mv)^*\Th_B=(\Mv)^*\Th_D\ge0$, the sum $\sum_Dr_D$ is a
+section of $\cO((\Mv)^*\Th_B)$, nonzero by Lemma~\ref{lem:independent}; so
+$\cS$ is effective and nonzero.  Replacing $B$ by $B'$ replaces each $r_D$ by
+$r_D/r_{B'}$, and $\cS$ is unchanged.
+
+\emph{Invariance under $H$.}  For $U\in H$ we have $FU=U$, hence $VU=VFU=2U$
+and $\Mv U=-U$, so $\Mv\circ t_U=t_{-U}\circ\Mv$ for the translation $t_U$.
+Therefore $\divv(t_U^*r_D)=(\Mv)^*t_{-U}^*(\Th_D-\Th_B)=(\Mv)^*(\Th_{D+U}-
+\Th_{B+U})$, and as both sides are $\F_2$-rational,
+$t_U^*r_D=r_{D+U}/r_{B+U}$.  Summing over $D$,
+$t_U^*\sum_Dr_D=\bigl(\sum_Dr_D\bigr)/r_{B+U}$, and
+$t_U^*(\Mv)^*\Th_B=(\Mv)^*\Th_{B+U}$, so $t_U^*\cS=\cS$.  Since $M$ is an
+étale quotient map with group $H$, the $H$-invariant effective divisor $\cS$
+descends: $\cS=M^*\Th_*$ with $\Th_*$ effective and defined over $\F_2$.
+
+\emph{$\Th_*$ is a translate of $\Th$.}  By (J1) and (J3), the polarization
+map of $\cO(\cS)=\cO((\Mv)^*\Th_B)$ is $M\lambda\Mv$, and that of
+$M^*\cO(\Th_*)$ is $\Mv\lambda_{\Th_*}M$.  Identifying $\widehat J$ with $J$
+by $\lambda$, we get $\Mv\lambda_{\Th_*}M=M\Mv=\Mv M$, and cancelling the
+isogenies $\Mv$ and $M$ in $\End(J)\otimes\Q$ gives $\lambda_{\Th_*}=\lambda$.
+By (J1), $\Th_*$ is a translate of $\Th$.
+
+\emph{Symmetry.}  If $[-1]$ permutes the $\Th_D$, the computation above with
+$[-1]$ in place of $t_U$ gives $[-1]^*\cS=\cS$; as $M$ commutes with $[-1]$
+and $M^*$ is injective on divisors, $[-1]^*\Th_*=\Th_*$.  If moreover
+$\Th_*=\Th_0+x$ with $\Th_0$ symmetric, then $\Th_0-x=\Th_0+x$, so $2x=0$ by
+(J1); $x$ is $\F_2$-rational because $\Th_*$ and $\Th_0$ are, so $x\in
+H[2]=0$ when $h$ is odd.
+\end{proof}
+
+\subsection{Formal points of a binary word}\label{subsec:formal}
+For a binary word $n=\sum_{a\ge0}b_a2^a$ put
+\[
+Z(n)=\sum_{a\ge0}b_aF^a\iota(\Xi)\in\widehat J,
+\]
+a convergent sum in the formal group, since $F^a\iota(\Xi)$ has coordinates of
+valuation at least $2^a$.  For a finite word this is $Z_k$ of
+Lemma~\ref{lem:thetaratio}.  For a formal point $T$ write $\ord(T)$ for the
+least valuation of its coordinates in a system of formal parameters at the
+origin; this does not depend on the system.  Then $\ord(T\pm T')\ge
+\min(\ord T,\ord T')$ with equality if $\ord T\ne\ord T'$, $\ord(FT)=2\ord(T)$,
+and a homomorphism of formal groups does not decrease $\ord$; a formal
+automorphism preserves it.
+
+\begin{lemma}[unique expansions]\label{lem:unique}
+Let $R$ be a formal point with $0<\ord(R)<\infty$.  If two binary words
+$(b_a)$, $(b'_a)$ give the same point $\sum b_aF^aR=\sum b'_aF^aR$, they are
+equal.  If they first differ at position $a_0$, then
+$\ord(\sum b_aF^aR-\sum b'_aF^aR)=2^{a_0}\ord(R)$.
+\end{lemma}
+
+\begin{proof}
+The difference is $\pm F^{a_0}R$ plus a point of order at least
+$2^{a_0+1}\ord(R)$.
+\end{proof}
+
+Let $\Mv$ act on formal points.  Every formal point $Z$ has a unique preimage
+$Q=(\Mv)^{-1}Z$ in $\widehat J$ over the perfect closure of $\Ki$: a preimage
+exists over an algebraic closure, any preimage reduces to a geometric point
+of $\ker\Mv$, subtracting it gives a preimage reducing to $0$, and two such
+differ by a point of $\ker\Mv$ reducing to $0$, which is $0$ because the
+connected part of $\ker\Mv$ is infinitesimal.  The preimage is fixed by the
+separable Galois group, so it is purely inseparable over $\Ki$; since the
+infinitesimal part of $\ker\Mv$ has order $P_h$, it lies in $J(\Kh)$, and
+$Z\mapsto Q$ is continuous because $\Mv$ is finite.  When $h$ is odd, $\Mv$ is
+étale and $(\Mv)^{-1}$ is a formal automorphism.  Put
+\[
+Q(n)=(\Mv)^{-1}Z(n),\qquad W(n)=MQ(n),\qquad \Mv W(n)=MZ(n).
+\]
+
+\begin{lemma}\label{lem:offtheta}
+For an infinite binary word $n$ and every $D\in J(\overline\F_2)$,
+$Z(n)\notin\Th_D$.
+\end{lemma}
+
+\begin{proof}
+Let $D,D'\in J(\F_{2^f})$.  The construction of Lemma~\ref{lem:thetaratio}
+over $\F_{2^f}$, with an integer $N$ killing $D-D'$ in place of $h$, gives
+$(\delta_D/\delta_{D'})^N\prod_j\beta(P_j)=R_{D,D'}(Z_k)$ with
+$\divv R_{D,D'}=N(\Th_D-\Th_{D'})$ and $\beta$ a normalized function with
+$\divv\beta=N(D-D')$; the valuation of the left side is fixed for $k\ge g$
+because the leading terms of the determinants are unique, as in
+\eqref{eq:vA}.  Near the origin $R_{D,D'}=\epsilon\,\vt_D^N/\vt_{D'}^N$ with
+local equations $\vt_D$ of $\Th_D$ and a unit $\epsilon$, whose values at
+$Z_k$ have valuation $0$.  So $v(\vt_D(Z_k))-v(\vt_{D'}(Z_k))$ is bounded
+independently of $k$.  If $Z(n)\in\Th_D$, then $v(\vt_D(Z_k))\to\infty$ by
+continuity, hence $v(\vt_{D'}(Z_k))\to\infty$ and $Z(n)\in\Th_{D'}$ for every
+$D'\in J(\overline\F_2)$.  But $J(\overline\F_2)$ is Zariski dense in $J$, so
+$Z(n)-J(\overline\F_2)\subset\Th$ is impossible.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dichotomy}, alternatives (1) and (2)}
+Near the origin let $\ell_B$ be a local equation of $(\Mv)^*\Th_B$, and put
+$\psi_D=r_D\ell_B$ and $\psi=\sum_D\psi_D$; these are regular, and $\psi$ is a
+local equation of $\cS=M^*\Th_*$.  For a finite prefix $n_k$, both
+$\psi_D(Q(n_k))/\psi_B(Q(n_k))=r_D(Q(n_k))$ and $A_{D,k}/A_{B,k}$ lie in $\Kh$
+and have equal $h$-th powers by Lemma~\ref{lem:thetaratio} and
+\eqref{eq:rD}; the only root of unity in $\Kh=\F_2((\pi^{1/P_h}))$ is $1$, so
+\begin{equation}\label{eq:ratio}
+\frac{\psi_D(Q(n_k))}{\psi_B(Q(n_k))}=\frac{A_{D,k}}{A_{B,k}},\qquad
+\frac{\psi(Q(n_k))}{\psi_B(Q(n_k))}=\frac{\sum_DA_{D,k}}{A_{B,k}} .
+\end{equation}
+Now let $n$ be infinite and let $k\to\infty$.  The right side equals
+$\sum_D\gamma_D^{n_k}E_{D,k}/(\gamma_B^{n_k}E_{B,k})$, which tends to
+$\cT(n)/(\gamma_B^nE_B(n))$ by Lemma~\ref{lem:stable}.  On the left,
+$Q(n_k)\to Q(n)$, and $\psi_B(Q(n))\ne0$ by Lemma~\ref{lem:offtheta}.  Hence
+\begin{equation}\label{eq:Tpsi}
+\cT(n)=\gamma_B^{\,n}E_B(n)\,\frac{\psi(Q(n))}{\psi_B(Q(n))},
+\end{equation}
+so $\cT(n)=0$ if and only if $Q(n)\in M^*\Th_*$, that is, $W(n)\in\Th_*$.
+Corollary~\ref{cor:twoways} now gives the two alternatives, with
+$E_X(n)=v(\cT(n))$; in the first, the excess is eventually constant while
+$H_{k-1}(n)\to\infty$, so the subcurvature estimate holds, and
+Proposition~\ref{prop:sufficient} gives the eventual Riemann hypothesis.  The
+periodicity clause of (2) is proved in Section~\ref{sec:periodic}.  \qed
+
+\begin{remark}
+In the first alternative, $E_X(n)=\Delta_B(n)+v(\psi(Q(n)))-v(\psi_B(Q(n)))$,
+independently of the local frame.
+\end{remark}
+
+\section{Algebraic formal sums}\label{sec:periodic}
+
+\begin{lemma}\label{lem:christol}
+Let $A_0/\F_2$ be an abelian variety, let $R\in A_0(\Ki)$ be a formal point at
+the origin with $0<\ord(R)<\infty$, and let $S=\sum_{i\ge0}b_iF^iR$ with
+$b_i\in\{0,1\}$.  If $S$ is algebraic over $K$, the word $(b_i)$ is
+eventually periodic.
+\end{lemma}
+
+\begin{proof}
+Put $S_N=\sum_{i\ge0}b_{N+i}F^iR$ and $B_N=\sum_{i<N}b_iF^iR$, so that
+$F^NS_N=S-B_N$.  Fix a symmetric very ample line bundle on $A_0$ over $\F_2$
+and the height $h_0$ of a point of $A_0(K')$, for a finite extension $K'$ of
+$K$, given by the degree of the pulled-back line bundle on the curve of
+$K'$.  For a constant abelian variety $h_0$ is a quadratic form up to a
+bounded term, $\sqrt{h_0}$ is subadditive up to a bounded term, and
+$h_0(FT)=2h_0(T)$ \cite{Lang-Diophantine}.
+Hence $h_0(B_N)=O(2^N)$, and the affine coordinates of $B_N$ in a fixed
+chart are functions in $K$ of pole degree $O(2^N)$.
+
+Let $\pi$ be a separating uniformizer, so that $K/\F_2(\pi)$ is finite
+separable.  Using a basis of $K/\F_2(\pi)$ and its trace-dual basis, each
+coordinate of $B_N$ is a combination of fixed elements with coefficients in
+$\F_2(\pi)$ of degree $O(2^N)$.  Using the fixed addition law of $A_0$ in a
+chart at the origin and the algebraicity of $S$, each coordinate of $S-B_N$
+can be written
+\begin{equation}\label{eq:fraction}
+\frac{\sum_jP_{j,N}(\pi)u_j}{\sum_jQ_{j,N}(\pi)u_j}
+\end{equation}
+with $u_j\in\F_2[[\pi]]$ taken from one fixed finite list of power series
+algebraic over $\F_2(\pi)$, and polynomials $P_{j,N},Q_{j,N}$ of degree at
+most $C2^N$ for a fixed $C$.  By Christol's theorem \cite{Christol,CKMR,AS}
+the $2$-kernel of each $u_j$ is finite: there are only finitely many series
+$\Lambda_{a,N}u_j$, where $\Lambda_{a,N}\bigl(\sum c_i\pi^i\bigr)=
+\sum_rc_{2^Nr+a}\pi^r$ for $0\le a<2^N$.
+Since $\Lambda_{a,N}(f^{2^N}g)=f\Lambda_{a,N}(g)$ for $f,g\in\F_2((\pi))$, and
+the coordinates of $S-B_N$ are the $2^N$-th powers of those of $S_N$,
+applying $\Lambda_{a,N}$ to numerator and denominator of \eqref{eq:fraction},
+for an $a$ with nonzero denominator section, expresses each coordinate of
+$S_N$ as a ratio of two sections.  Writing a polynomial of degree at most
+$C2^N$ as $\sum_{c<2^N}\pi^cP_c(\pi^{2^N})$ with $\deg P_c\le C$, every such
+section is a combination of the series $\pi^e\Lambda_{b,N}u_j$ with $e\le
+C+1$ and coefficients in $\F_2$.  These lie in one fixed finite-dimensional
+$\F_2$-vector space, which is a finite set.  So the points $S_N$ form a
+finite set, two tails $S_N=S_{N'}$ with $N<N'$ coincide, and
+Lemma~\ref{lem:unique} shows that the words from positions $N$ and $N'$ on
+agree.
+\end{proof}
+
+\begin{proof}[Proof of the periodicity clause of Theorem~\ref{thm:dichotomy}]
+Let $P=\iota(\Xi)$, $Z=Z(n)$ and $B_N=\sum_{i<N}b_iF^iP\in J(K)$, and suppose
+$Z$ lies in a proper closed subvariety of $J_K$; let $Y$ be its Zariski
+closure over $K$.  The point $Z-B_N$ has coordinates in $\Ki^{2^N}$.  The
+elements $1,\pi,\dots,\pi^{2^N-1}$ form a basis of $K$ over $K^{2^N}$ and are
+linearly independent over $\Ki^{2^N}$, as their valuations are distinct
+modulo $2^N$; decomposing a polynomial relation satisfied by $Z-B_N$ in this
+basis shows that $Y-B_N$ is defined over $K^{2^N}$.  The Hilbert points of
+the subschemes $Y-B_N$ converge in $\Ki$ to the Hilbert point of $Y-Z$, by
+continuity of the translation action on the Hilbert scheme; those with
+$N\ge m$ have coordinates in the closed subfield $\Ki^{2^m}$.  So the Hilbert
+point of $Y-Z$ has coordinates in $\bigcap_m\Ki^{2^m}=\F_2$, and
+$Y_{\Ki}=Z+(Y_0)_{\Ki}$ for a closed subscheme $Y_0$ of $J$ defined over
+$\F_2$.  The condition that a point translates $Y_0$ to $Y$ is algebraic and
+has a solution, so it has a solution $Q_0$ over $\overline K$, and $Z-Q_0$
+stabilizes $Y_0$.  The reduced identity component of the stabilizer of $Y_0$
+is an abelian subvariety $B_0$, defined over $\F_2$, and the stabilizer
+modulo $B_0$ is finite \cite{Mumford-AV}.
+Let $\beta:J\to A_0=J/B_0$; it is nonzero because $Y_0$ is proper and
+nonempty.  Then $\beta(Z)$ is algebraic over $K$, and $\beta(P)$ is a formal
+point of finite positive order because the Abel image generates $J$.
+Lemma~\ref{lem:christol} applied to $R=\beta(P)$ shows that the word of $n$ is
+eventually periodic.
+
+In alternative (2), $W(n)\in\Th_*$ means $Z(n)\in\Mv(M^{-1}\Th_*)$, a proper
+closed subvariety defined over $\F_2$, since $M$ and $\Mv$ are finite.
+\end{proof}
+
+\section{The resonant curve}\label{sec:resonant}
+
+In Sections~\ref{sec:resonant}--\ref{sec:count},
+\[
+X:\ y^2+y=x^5+x+1\quad\text{over }\F_2,\qquad \infty=O,
+\]
+the point above $x=\infty$, and $\iota=\iota_O$, $P=\iota(\Xi)$.
+
+\begin{lemma}\label{lem:curvedata}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X$ is smooth of genus $2$, $O$ is its only point above $x=\infty$ and
+is a rational Weierstrass point, $\#X(\F_2)=1$, $\#X(\F_4)=9$, the
+numerator of the zeta function of $X$ is
+$1-2u+4u^2-4u^3+4u^4=(1-2u+2u^2)(1+2u^2)$, so $h=3$, and $J$ is
+supersingular.
+\item $x$ and $y$ have pole orders $2$ and $5$ at $O$, $\pi=x^2/y$ is a
+uniformizer, the Weierstrass semigroup at $O$ is generated by $2$ and $5$,
+$dx$ has divisor $2O$, the differentials $dx,\ x\,dx$ form a basis of
+$H^0(X,\Omega^1)$, and the Cartier operator satisfies $\mathcal C(dx)=0$ and
+$\mathcal C(x\,dx)=dx$.
+\item $s(x,y)=(x+1,\ y+x^2+x)$ is an involution of $X$ fixing $O$.
+\item $\Th=\iota(X)$, it is symmetric, and $\Th_*=\iota(X)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The partial derivative in $y$ is $1$, so the affine curve is smooth; the
+pole of $x^5+x+1$ at $x=\infty$ has odd order $5$, so $O$ is totally
+ramified, rational, and the genus is $(5-1)/2=2$.  At $x\in\F_2$ the right
+side is $1$, while $y^2+y=0$ on $\F_2$, so $X(\F_2)=\{O\}$.  Over $\F_4$,
+$x^5=x^2$ and $x^5+x+1=x^2+x+1\in\F_2$ for all four $x$, giving two points
+each, so $\#X(\F_4)=9$.  The numerator follows from these counts, $h$ is its
+value at $u=1$, and every reciprocal root $\alpha$ satisfies $\alpha^8=16$, so
+$J$ is supersingular.  (b) The pole orders follow from $y^2+y=x^5+\cdots$, so
+$v(\pi)=5-4=1$.  Differentiating the equation gives $dy=(x^4+1)\,dx$; the
+regular differentials of $y^2+y=f(x)$ with $\deg f=5$ are $dx$ and $x\,dx$,
+and $dx$ has divisor $(2g-2)O=2O$.  Since $K=K^2(x)$, a differential
+$(g_0^2+g_1^2x)\,dx$ has Cartier image $g_1dx$.  (c) Substituting,
+$(y+x^2+x)^2+(y+x^2+x)=x^5+x^4+1=(x+1)^5+(x+1)+1$, and $s^2=1$.  (d) Since $O$
+is a Weierstrass point, $Q+\bar Q\sim2O$ for the hyperelliptic conjugate
+$\bar Q$, so $\Th=\{O-Q\}=\{\iota(\bar Q)\}=\iota(X)$, and $-\iota(Q)=
+\iota(\bar Q)$.  The classes $\Th_D=\Th+D$, $D\in H$, are the $H$-translates of
+$\Th$, a set stable under $[-1]$, and $h=3$ is odd, so
+Theorem~\ref{thm:duallang} gives $\Th_*=\iota(X)$.
+\end{proof}
+
+\subsection{An endomorphism identity}
+
+\begin{lemma}\label{lem:endo}
+In $\End(J)$ one has $s=F+V-1$.  With $t=F+V$, this gives $t^2=2t$ and
+\begin{equation}\label{eq:sL}
+s\,\Mv=1-F+F^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P_0=(T,Y)$ be the generic point, with $Y^2+Y=T^5+T+1$, and consider
+\[
+\phi=y+(T^2+1)x^2+(T^4+1)x+Y+(T^2+1)T^2+(T^4+1)T .
+\]
+Its pole divisor is $5O$.  It vanishes at $P_0$ to order at least two, since
+$dy/dx=x^4+1$ equals $T^4+1$ there.  Using $Y^2=Y+T^5+T+1$ and
+$Y^4=Y+T^{10}+T^5+T^2+T$, one checks that $\phi$ vanishes at
+$F_X^2P_0=(T^4,Y^4)$, at $\overline{F_XP_0}=(T^2,Y^2+1)$ and at
+$\overline{sF_XP_0}=(T^2+1,Y^2+T^4+T^2+1)$.  These are its five zeros, so in
+$J$
+\[
+2P+F^2P-FP-sFP=0 ,
+\]
+using $\iota(\bar Q)=-\iota(Q)$ and that $F$ and $s$ commute with $\iota$.  An
+endomorphism killing the Abel image of the generic point is zero, because
+that image generates $J$; so $F^2-F-sF+2=0$.  Writing $2=VF$ and cancelling
+the isogeny $F$ on the right gives $s=F+V-1$.  Then $s^2=1$ gives $t^2=2t$,
+and $s(1-V)-(1-F+F^2)=2t-4-(F^2+V^2)=2t-t^2=0$, since $F^2+V^2=t^2-4$.
+\end{proof}
+
+\begin{remark}
+The identity can also be read off from point counts: $s$ and $F$ commute, the
+fixed points of $Fs$ on $X$ give $\mathrm{tr}(Fs)=2$, and $\mathrm{tr}(F)=2$,
+so $t$ acts by $2$ and $0$ on the $(\pm1)$-parts of $s$.
+\end{remark}
+
+\subsection{\texorpdfstring{The resonance at $n=-3$}{The resonance at n = -3}}
+The binary word of $-3$ is $1011111\cdots$: its atoms are $\lambda_1=1$ and
+$\lambda_j=2^j$ for $j\ge2$.  By Lemma~\ref{lem:sorting},
+\begin{equation}\label{eq:H3}
+H_k(-3)=2^{k+2}-3k-4 .
+\end{equation}
+
+\begin{proposition}\label{prop:counterexample}
+Put $Z_+=Z(-3)$.  Then $W(-3)=sP\in\Th_*$, so $\cT(-3)=0$, and for all
+$k\ge2$
+\[
+v\bigl(C_{2+k}(-3)\bigr)-H_k(-3)\ge2^k>\tfrac13H_{k-1}(-3).
+\]
+In particular the subcurvature estimate fails at $n=-3$ at every index $k\ge2$.
+\end{proposition}
+
+\begin{proof}
+Since $\sum_{a\ge0}F^aP=M^{-1}P$ in $\widehat J$, we have
+$Z_+=M^{-1}P-FP$, so $MZ_+=(1-F+F^2)P=\Mv sP$ by \eqref{eq:sL}, using that $s$
+commutes with $V$.  Hence $\Mv(W(-3)-sP)=0$.  As $h=3$ is odd, $\ker\Mv$ is
+étale and its only point reducing to the origin is $0$; so $W(-3)=sP=
+\iota(s\Xi)\in\iota(X)=\Th_*$.  By \eqref{eq:Tpsi}, $\cT(-3)=0$, and
+Corollary~\ref{cor:twoways} gives the excess bound
+$\lambda_{k+1}-\lambda_k=2^k$.  Finally
+$\tfrac13H_{k-1}(-3)=\tfrac13(2^{k+1}-3k-1)<2^k$.
+\end{proof}
+
+\subsection{The replacement ordinate}
+
+\begin{theorem}\label{thm:ordinate}
+For $k\ge6$,
+\[
+v\bigl(C_{2+k}(-3)\bigr)=H_k(-3)+4\cdot2^k-2=H_{k+1}(-3)+1=2^{k+3}-3k-6 .
+\]
+\end{theorem}
+
+The rest of this section proves Theorem~\ref{thm:ordinate}.  The estimates
+below hold as soon as $k\ge3$, and we record this for use in
+Section~\ref{sec:near}.
+
+\emph{Classes.}  $H=\{0,B,-B\}$.  Since $\Th(\F_2)=\{0\}$, the classes $\pm B$
+are generic: their pole sequences are $2,3,4,\dots$ and $\delta_{\pm B,i}=0$.
+The trivial class has pole sequence $0,2,4,5,\dots$, so
+$(\delta_{0,0},\delta_{0,1})=(2,1)$ and
+\begin{equation}\label{eq:Delta0}
+\Delta_0(-1)=4,\qquad\Delta_0(-3)=6 .
+\end{equation}
+We take $B$ as the reference class.  Since $0\notin\Th_B$, the functions
+$r_D$ are regular at the origin, and as $\Mv$ is étale the series
+$\varphi_D=r_D\circ(\Mv)^{-1}$ are integral power series over $\F_2$ in formal
+coordinates.  Put $\Phi=\sum_D\varphi_D=1+\varphi_0+\varphi_{-B}$.  Near the
+origin the zero divisor of $\Phi$ is $\tau^*\Th_*$, with
+$\tau=M(\Mv)^{-1}$, and by \eqref{eq:ratio}
+\begin{equation}\label{eq:Phi}
+\frac{\sum_DA_{D,k}}{A_{B,k}}=\Phi(Z_k),\qquad\text{so}\qquad
+\frac{C_{2+k}(n_k)}{A_{B,k}}=\Phi(Z(n_k)) .
+\end{equation}
+Put $Y_\infty=Z(-1)=M^{-1}P$.  Letting $k\to\infty$ in \eqref{eq:ratio} and
+using \eqref{eq:vA} and \eqref{eq:Delta0},
+\begin{equation}\label{eq:table}
+v(\varphi_0(Y_\infty))=4,\quad v(\varphi_0(Z_+))=6,\quad
+v(\varphi_{-B}(Y_\infty))=v(\varphi_{-B}(Z_+))=0 .
+\end{equation}
+
+\emph{Invariant derivatives.}  Let $e\in\mathrm{Lie}(J)$ be the image of
+$\partial/\partial\pi$ at $O$, so that $P=\pi e+O(\pi^2)$ in formal
+coordinates, and let $D_e$ be the invariant derivation of $\widehat J$ in the
+direction $e$.  Identify the invariant $1$-forms with $H^0(X,\Omega^1)$ by
+$\iota^*$, with basis $\omega_1\leftrightarrow dx$, $\omega_2\leftrightarrow
+x\,dx$; then $\omega_1(e)=0$ and $\omega_2(e)=1$, by
+Lemma~\ref{lem:curvedata}(b).
+
+\begin{lemma}\label{lem:derivatives}
+Let $\vt$ be a local equation of $\Th=\iota(X)$ at the origin.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $v\bigl((D_e\vt)(P)\bigr)=v\bigl((D_e\vt)(sP)\bigr)=2$.
+\item $D_e^2=0$.
+\item $v\bigl((D_e\varphi_0)(Y_\infty)\bigr)=2$ and
+$v\bigl((D_e\Phi)(Z_+)\bigr)=2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $d\vt=a\,\omega_1+b\,\omega_2$ near the origin, with regular
+functions $a,b$.  Then $D_e\vt=b$.  Restricting to the curve $\Th=\iota(X)$,
+on which $\vt=0$, gives $a+bx=0$ as functions on $X$ near $O$.  The curve is
+smooth at $0$ with tangent $e$, so $a(0)\ne0$ and $a$ is a unit near the
+origin.  Hence $b=a/x$ on the curve, and at $\iota(\Xi)=P$ and at
+$\iota(s\Xi)=sP$ the function $b$ has valuation $v(a)-v(x)=0+2$, since $x$ and
+$x\circ s=x+1$ have valuation $-2$ at $\Xi$.
+
+(b)
+$D_e^2$ is the invariant derivation attached to $e^{[2]}$, where $[2]$ is the
+$2$-operation on $\mathrm{Lie}(J)$.  Under $\mathrm{Lie}(J)\cong
+H^1(X,\cO_X)$ the $2$-operation is the Frobenius of $H^1(X,\cO_X)$, which is
+adjoint under Serre duality to the Cartier operator:
+$\langle\omega,\xi^{[2]}\rangle=\langle\mathcal C\omega,\xi\rangle^2$
+\cite{Serre-topologie,Mumford-AV}.
+By Lemma~\ref{lem:curvedata}(b), $\langle\omega_1,e^{[2]}\rangle=
+\langle0,e\rangle^2=0$ and $\langle\omega_2,e^{[2]}\rangle=
+\omega_1(e)^2=0$.  So $e^{[2]}=0$.
+
+(c) Near the origin $\varphi_0$ is a local equation of
+$(\Mv)^{-1*}(\Mv)^*\Th=\Th$, so $\varphi_0=\epsilon\vt$ with a unit
+$\epsilon$.  Since $Y_\infty=P+FY_\infty$ and $FY_\infty=\pi^2e+O(\pi^4)$,
+Taylor expansion at $P$ along invariant derivations gives, for any integral
+series $G$, $G(Y_\infty)=G(P)+\pi^2(D_eG)(P)+O(\pi^4)$.  Applied to
+$G=D_e\varphi_0$ and using (b), $(D_e\varphi_0)(Y_\infty)=(D_e\varphi_0)(P)+
+O(\pi^4)$, and $(D_e\varphi_0)(P)=\epsilon(P)(D_e\vt)(P)$ since $\vt(P)=0$.
+By (a) its valuation is $2$.
+
+For $\Phi$: near the origin $\Phi=\epsilon'\cdot(\vt\circ\tau)$ with a unit
+$\epsilon'$.  Since $dF=0$ we have $dM=1$, and $ds=dV-1=-d\Mv=d\Mv$ by
+Lemma~\ref{lem:endo}, so $d\tau=(ds)^{-1}=ds$; and $ds(e)=e$, because $s$
+fixes $O$ and acts on its one-dimensional tangent space over $\F_2$ by a
+nonzero scalar.  Hence $D_e(\vt\circ\tau)=(D_e\vt)\circ\tau$.  As
+$\tau(Z_+)=W(-3)=sP\in\Th$, we get $(D_e\Phi)(Z_+)=\epsilon'(Z_+)
+(D_e\vt)(sP)$, of valuation $2$ by (a).
+\end{proof}
+
+\emph{Reciprocal sums.}  For a class $D$ and $j\ge1$ let
+$U_{D,j}=\mathrm{span}_{\F_2}\{f_{D,0},\dots,f_{D,j-1}\}$ and let
+\[
+e_{D,j}(T)=\frac{\prod_{w\in U_{D,j}}(T+w)}{\prod_{0\ne w\in U_{D,j}}w}
+=T+c_{D,j}T^2+\cdots,
+\]
+an $\F_2$-linear polynomial with root space $U_{D,j}$; put
+$u_{D,j}=e_{D,j}(f_{D,j})^{-1}$, $e_{D,0}(T)=T$ and $u_{D,0}=f_{D,0}^{-1}$.
+Since $e_{D,j}'=1$, we have $1/e_{D,j}(T)=\sum_{w}1/(T+w)$; expanding
+$1/e_{D,j}(T+\varepsilon)=1/(e_{D,j}(T)+e_{D,j}(\varepsilon))$ to second order
+in $\varepsilon$, and adjoining $f_{D,j}$ to the root space,
+\begin{equation}\label{eq:recip}
+\sum_{w\in U_{D,j}}\frac1{(f_{D,j}+w)^3}=u_{D,j}^3+c_{D,j}u_{D,j}^2,\qquad
+e_{D,j+1}=e_{D,j}+u_{D,j}e_{D,j}^2,\qquad c_{D,j+1}=c_{D,j}+u_{D,j}.
+\end{equation}
+For $k\ge2$, the monics of degree $2+k$ in the class of $D$ are
+$f_{D,k}+U_{D,k}$ by \eqref{eq:monics}, so by \eqref{eq:unit}
+\begin{equation}\label{eq:Cm3}
+C_{D,2+k}(-3)=\pi^{-3(2+k)}\gamma_D^{-3}u_{D,k}^2c_{D,k+1} .
+\end{equation}
+Counting pole orders in the defining products, for $k\ge2$,
+\begin{equation}\label{eq:vu}
+v(u_{D,k})=2^ka_{D,k}-\sum_{i<k}2^ia_{D,i}=2^{k+1}+\Delta_D(-1),\qquad
+v(c_{D,k})=a_{D,0}\quad(k\ge1),
+\end{equation}
+the second because $c_{D,k}=\sum_{0\ne w\in U_{D,k}}w^{-1}$ and $f_{D,0}$ is
+the unique nonzero element of least pole order.  Hence
+\begin{equation}\label{eq:vCB}
+v\bigl(C_{B,2+k}(-3)\bigr)=H_k(-3),\qquad
+v\bigl(C_{0,2+k}(-3)\bigr)=H_k(-3)+6 .
+\end{equation}
+
+\emph{Moore determinants.}  Put $Y_j=Y_\infty-F^jY_\infty=Z(2^j-1)$ and
+$Z_j^-=Y_{j+1}-FP=Z(2^{j+1}-3)$, the formal points of the prefixes of $-1$
+and of $-3$ with $j$ atoms, and $R_{D,j}=\varphi_D(Y_j)$,
+$R^-_{D,j}=\varphi_D(Z^-_j)$.
+
+\begin{lemma}\label{lem:moore}
+For $j\ge2$ write $\hat u_{D,j}=\gamma_D^{-1}u_{D,j}$ and
+$\hat c_{D,j}=\gamma_D^{-1}c_{D,j}$.  Then
+\[
+\frac{\hat u_{D,j}}{\hat u_{B,j}}=\frac{R_{D,j}^2}{R_{D,j+1}},\qquad
+\frac{\hat c_{D,j}}{\hat c_{B,j}}=\frac{R^-_{D,j}}{R_{D,j}^2},\qquad
+\frac{C_{D,2+k}(-3)}{C_{B,2+k}(-3)}=R^-_{D,k+1}
+\Bigl(\frac{R_{D,k}}{R_{D,k+1}}\Bigr)^4\ (k\ge2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cM_{D,j}=\det(f_{D,i}^{2^r})_{0\le r,i<j}$ be the Moore determinant and
+$\cN_{D,j}$ the determinant with row exponents $1,4,8,\dots,2^j$.  The Moore
+determinant of $f_{D,0},\dots,f_{D,j-1},T$ is an additive polynomial in $T$
+with root space $U_{D,j}$, leading coefficient $\cM_{D,j}$, linear
+coefficient $\cM_{D,j}^2$ and quadratic coefficient $\cN_{D,j}$.  Hence
+$e_{D,j}(T)=\cM_{D,j}(f,T)/\cM_{D,j}^2$, $u_{D,j}=\cM_{D,j}^2/\cM_{D,j+1}$
+and $c_{D,j}=\cN_{D,j}/\cM_{D,j}^2$.  Now $\cM_{D,j}$ and $\cN_{D,j}$ are the
+determinants \eqref{eq:det} of the weights $2^j-1$ and $2^{j+1}-3$, so by
+\eqref{eq:ratio}, for $j\ge2$,
+\[
+R_{D,j}=\Bigl(\frac{\gamma_D}{\gamma_B}\Bigr)^{2^j-1}\frac{\cM_{D,j}}{\cM_{B,j}},
+\qquad
+R^-_{D,j}=\Bigl(\frac{\gamma_D}{\gamma_B}\Bigr)^{2^{j+1}-3}
+\frac{\cN_{D,j}}{\cN_{B,j}} .
+\]
+Substituting gives the first two identities, and \eqref{eq:Cm3} gives the
+third.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinate}]
+Let $k\ge3$ and $\lambda=2^k$, and put $\rho_D=\varphi_D(Y_\infty)$,
+$\sigma_D=\varphi_D(Z_+)$ and $l_D=(D_e\varphi_D)(Y_\infty)/\rho_D$.  By
+\eqref{eq:table} and Lemma~\ref{lem:derivatives}(c),
+\[
+v(l_0)=-2,\qquad v(l_{-B})\ge0,\qquad l_B=0,\qquad v(\rho_D)\le4 .
+\]
+Since $F^kY_\infty=\pi^\lambda e+O(\pi^{2\lambda})$ and
+$F^{k+2}Y_\infty=\pi^{4\lambda}e+O(\pi^{8\lambda})$, Taylor expansion of the
+integral series $\varphi_D$ gives
+\begin{gather*}
+R_{D,k}=\rho_D+\pi^\lambda(D_e\varphi_D)(Y_\infty)+O(\pi^{2\lambda}),\qquad
+R_{D,k+1}=\rho_D+O(\pi^{2\lambda}),\\
+R^-_{D,k+1}=\sigma_D+\pi^{4\lambda}(D_e\varphi_D)(Z_+)+O(\pi^{8\lambda}),
+\end{gather*}
+signs being immaterial in characteristic two.  Hence
+$R_{D,k}/R_{D,k+1}=1+\pi^\lambda l_D+O(\pi^{2\lambda-8})$, and its fourth
+power is $1+\pi^{4\lambda}l_D^4+O(\pi^{8\lambda-32})$.  By
+Lemma~\ref{lem:moore}, summing over $D$,
+\[
+\frac{C_{2+k}(-3)}{C_{B,2+k}(-3)}=\sum_D\sigma_D+\pi^{4\lambda}\Bigl(
+(D_e\Phi)(Z_+)+\sum_D\sigma_Dl_D^4\Bigr)+O(\pi^{8\lambda-32}).
+\]
+Here $\sum_D\sigma_D=\Phi(Z_+)=0$, because $\tau(Z_+)=sP\in\Th_*$.  In the
+bracket the term $\sigma_0l_0^4$ has valuation $6-8=-2$, and all other terms
+have valuation at least $0$ by Lemma~\ref{lem:derivatives}(c).  So the bracket
+has valuation exactly $-2$, and since $8\lambda-32>4\lambda-2$ for $k\ge3$,
+\[
+v\bigl(C_{2+k}(-3)\bigr)=v\bigl(C_{B,2+k}(-3)\bigr)+4\lambda-2=
+H_k(-3)+4\cdot2^k-2
+\]
+by \eqref{eq:vCB}.  Finally $H_{k+1}(-3)=2^{k+3}-3k-7$ by \eqref{eq:H3}.
+\end{proof}
+
+\begin{remark}
+A direct computation of $C_d(-3)$ as a sum over all ideals of $A$, through
+$d=11$, agrees with Theorem~\ref{thm:ordinate} for $1\le k\le9$.  This is a
+computation and is not used in the proofs.
+\end{remark}
+
+\section{Weights near the resonance}\label{sec:near}
+
+\begin{proposition}\label{prop:near}
+Let $n$ be odd, $n\ne-3$, agreeing with $-3$ in the binary positions $0,\dots,
+m-1$ and differing at position $m\ge5$; put $\mu=2^m$, so $n=-3+\mu w$ with
+$w\in\Z_2^\times$.  Then for every $k\ge6$ with $H_k(n)<\infty$,
+\[
+v\bigl(C_{2+k}(n)\bigr)-H_k(n)=
+\begin{cases}2^{k+2}-2,& k\le m-2,\\ \mu+2,& k\ge m-1.\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+The digit of $n$ at position $m$ is $0$.  So the atoms of $n$ are those of
+$-3$ up to $2^{m-1}$, and its next atom is at least $2^{m+1}$; in particular
+$H_k(n)=H_k(-3)$ for $k\le m-1$.
+
+\emph{The later side, $k\ge m-1$.}  We have $Z(n)-Z_+=\pi^{\mu}e+O(\pi^{2\mu})$,
+so by Lemma~\ref{lem:derivatives}(c) and $\Phi(Z_+)=0$,
+$v(\Phi(Z(n)))=\mu+2$.  By \eqref{eq:congruence} and \eqref{eq:Tpsi}, with
+$\psi/\psi_B=\Phi\circ\Mv$ and $v(E_B)=\Delta_B=0$, and since $h$ is odd so
+that $\gamma_B\in\Ki$ and $\gamma_B^{\,n-n_k}\equiv1$ modulo
+$\pi^{\lambda_{k+1}}$,
+\begin{equation}\label{eq:CoverA}
+\frac{C_{2+k}(n)}{A_{B,k}}=\Phi(Z(n))+O(\lambda_{k+1}-\lambda_k),
+\end{equation}
+with no error term at the last index of a finite word, by \eqref{eq:Phi}.
+For $k\ge m-1$ the gap $\lambda_{k+1}-\lambda_k$ is at least
+$2^{m+1}-2^{m-1}>\mu+2$, so $v(C_{2+k}(n))=H_k(n)+\mu+2$.
+
+\emph{The earlier side, $6\le k\le m-3$.}  Put $\lambda=2^k$, so $\mu\ge
+8\lambda$.  For every ideal, $\langle I\rangle^n-\langle I\rangle^{-3}=
+\langle I\rangle^{-3}(\langle I\rangle^{\mu w}-1)$ has valuation at least
+$\mu$, so $v(C_{2+k}(n)-C_{2+k}(-3))\ge\mu$.  By Theorem~\ref{thm:ordinate},
+$v(C_{2+k}(-3))=8\lambda-3k-6<\mu$, which gives the first line.
+
+\emph{The boundary, $k=m-2\ge6$.}  Now $d=2+k$, $\lambda=2^k$ and $\mu=4\lambda$,
+and we must show $v(C_d(n)-C_d(-3))>H_k+\mu-2=v(C_d(-3))$.  For a $1$-unit $U$
+we have $U^{\mu w}=1+(U-1)^{\mu}+O((U-1)^{2\mu})$, as $w$ is odd.  For an
+ideal of class $D$, $\langle I\rangle-1=\xi_D+\sum_{i<k}t_i\eta_{D,i}$ with
+$\eta_{D,i}=\pi^d\gamma_Df_{D,i}$, of valuation $k-i+\delta_{D,i}$, and
+$\xi_D=\pi^d\gamma_Df_{D,k}-1$, of valuation at least $1$.  Summing,
+\[
+C_d(n)-C_d(-3)=\sum_D\Bigl(\xi_D^{\mu}C_{D,d}(-3)+\sum_{i<k}\eta_{D,i}^{\mu}
+A^{\mathrm h}_{D,i}\Bigr)+O(\pi^{2\mu}),
+\]
+where $A^{\mathrm h}_{D,i}$ is the sum of $\langle I\rangle^{-3}$ over the
+ideals of class $D$ and degree $d$ with $t_i=1$, an integral element.  The
+first terms have valuation at least $\mu+H_k$; those with $i\le k-2$ have
+valuation at least $2\mu>H_k+\mu$, since $H_k<4\lambda=\mu$.  For $i=k-1$,
+$\eta_{D,k-1}^{\mu}=\pi^{\mu}(1+O(\pi^{\mu}))$.  So it suffices to prove
+\begin{equation}\label{eq:hyperplane}
+v\Bigl(\sum_DA^{\mathrm h}_{D,k-1}\Bigr)>H_k(-3)-2 .
+\end{equation}
+Put $b_D=e_{D,k-1}(f_{D,k})u_{D,k-1}$ and $z_D=1/(1+b_D)$.  Counting pole
+orders, $v(b_D)=-2^{k-1}(a_{D,k}-a_{D,k-1})=-\lambda/2$, so $v(z_D)=\lambda/2$.
+Since $e_{D,k-1}$ is additive, $1/e_{D,k-1}(f_{D,k}+f_{D,k-1})=u_{D,k-1}z_D$,
+and \eqref{eq:recip} with \eqref{eq:Cm3} at $k-1$ gives
+\[
+A^{\mathrm h}_{D,k-1}=\pi^{-3}z_D^2\,C_{D,d-1}(-3)\,(1+t_D),\qquad
+t_D=\frac{u_{D,k-1}(1+z_D)}{c_{D,k}},
+\]
+and by \eqref{eq:vu}, $v(t_{\pm B})=\lambda-2$ and $v(t_0)=\lambda+4$.  From
+$e_{D,k}(f_{D,k})=e_{D,k-1}(f_{D,k})(1+b_D)$ we get
+$z_D^2/(1+z_D)=u_{D,k}/u_{D,k-1}$.  By Lemma~\ref{lem:moore} and the
+expansions in the proof of Theorem~\ref{thm:ordinate} (at levels $k-1$, $k$,
+$k+1$),
+\[
+\frac{u_{D,k}/u_{D,k-1}}{u_{B,k}/u_{B,k-1}}=
+\frac{R_{D,k}^3}{R_{D,k+1}R_{D,k-1}^2}=1+\pi^\lambda(l_D+l_D^2)+\cdots,
+\]
+which differs from $1$ by valuation at least $\lambda$ for $D=\pm B$ and at
+least $\lambda-4$ for $D=0$.  Writing $z_D/z_B=1+\varepsilon_D$, the identity
+$z_D^2/(1+z_D)\div z_B^2/(1+z_B)=(1+\varepsilon_D^2)(1+O(\lambda/2+
+v(\varepsilon_D)))$ gives $2v(\varepsilon_D)\ge\min(\lambda,\lambda/2+
+v(\varepsilon_D))$ for $D=\pm B$, and the same with $\lambda-4$ for $D=0$; hence
+$v(z_D^2/z_B^2-1)\ge\lambda$ for $D=\pm B$ and $\ge\lambda-4$ for $D=0$.  Now
+\[
+\sum_DA^{\mathrm h}_{D,k-1}=\pi^{-3}z_B^2\Bigl(C_{d-1}(-3)+\sum_D
+C_{D,d-1}(-3)\Bigl(\frac{z_D^2}{z_B^2}(1+t_D)-1\Bigr)\Bigr).
+\]
+In the bracket, $C_{d-1}(-3)$ has valuation $H_{k-1}+2\lambda-2$ by
+Theorem~\ref{thm:ordinate} at $k-1\ge5$ (its proof covers $k-1\ge3$); the
+term $D=0$ has valuation at least $H_{k-1}+6+\lambda-4$ by \eqref{eq:vCB}; and
+each of the two terms $D=\pm B$ has valuation exactly $H_{k-1}+\lambda-2$.
+All these elements lie in $\Ki=\F_2((\pi))$, where every nonzero element has
+leading coefficient $1$, so the two terms $D=\pm B$ cancel at that order.  The
+bracket therefore has valuation greater than $H_{k-1}+\lambda-2$, and as
+$v(\pi^{-3}z_B^2)=\lambda-3$ and $H_k(-3)=H_{k-1}(-3)+2\lambda-3$, this proves
+\eqref{eq:hyperplane}.
+\end{proof}
+
+\begin{remark}\label{rem:nonuniform}
+For $n$ as in Proposition~\ref{prop:near} with $m\ge9$, the excess is
+$2^{k+2}-2>\tfrac13H_{k-1}(n)$ for $6\le k\le m-2$.  So an index from which the
+subcurvature estimate holds at $n$ must exceed $m-2$: the estimate holds at
+these weights, but not uniformly near $-3$.
+\end{remark}
+
+\section{A uniform count on the resonant curve}\label{sec:count}
+
+We keep the curve of Section~\ref{sec:resonant}.  For a formal point $T$ we
+use $\ord(T)$ from Section~\ref{subsec:formal}; note $\ord(P)=1$.
+
+\subsection{The two signs}
+Put $U_-=(1-s)P$ and $U_+=(1+s)P$.  Neither is zero, since $s\ne\pm1$ on $J$
+and $P$ generates $J$.  By Lemma~\ref{lem:endo}, $(F^2+2)(1-s)=Ft(2-t)=0$ and
+$(F^2-2F+2)(1+s)=F(t-2)t=0$, so
+\begin{equation}\label{eq:quad}
+(F^2+2)U_-=0,\qquad (F^2-2F+2)U_+=0,
+\end{equation}
+and likewise for all multiples of $U_\pm$ by endomorphisms commuting with $s$.
+The difference $\pi(s\Xi)-\pi(\Xi)=(y+x^4+x^3)/(y(y+x^2+x))$ has valuation
+$2$, and so does $\pi(\overline{s\Xi})-\pi(\Xi)$; as $\iota$ is a formal
+immersion with nonzero tangent,
+\begin{equation}\label{eq:ordU}
+\ord(U_-)=\ord(U_+)=2 .
+\end{equation}
+Let $\Sigma_+(F)=(1-F+F^2)/(1-F)$ and $\Sigma_-(F)=(1+F^3)/(1-F^4)$ be the
+digit series of the words $1011111\cdots$ of $-3$ and $10011001\cdots$ of
+$-3/5$; they act on formal points, $1-F$ and $1-F^4$ being formal
+automorphisms.
+
+\begin{lemma}\label{lem:signs}
+For an odd binary word $n$, finite or infinite, $\Phi(Z(n))=0$ if and only if
+$n=-3$.
+\end{lemma}
+
+\begin{proof}
+$\Phi(Z(n))=0$ means $W(n)=\tau(Z(n))\in\Th_*=\iota(X)$; write $W(n)=
+\iota(P')$ with $P'\in X(\Ki)$ reducing to $O$.  Since $n$ is odd and $dF=0$,
+the invariant forms pull back along $Z(n)$ as along $P$, so
+$W(n)^*\omega=P^*\tau^*\omega$; and $\tau^*=s^*$ on $H^0(X,\Omega^1)$ because
+$d\tau=ds$.  Comparing with $\iota(P')^*\omega$ for $\omega=dx$ and $x\,dx$:
+\[
+dx(P')=dx(\Xi),\qquad x(P')\,dx(P')=(x(\Xi)+1)\,dx(\Xi),
+\]
+and $dx(\Xi)\ne0$, so $x(P')=x(\Xi)+1$, and $P'\in\{s\Xi,\overline{s\Xi}\}$.
+Hence $W(n)=\pm sP=\pm W(-3)$, and $\tau$ being a formal automorphism,
+$Z(n)=\pm Z_+$.  If $Z(n)=Z_+$ then $n=-3$ by Lemma~\ref{lem:unique}.
+
+Suppose $Z(n)=-Z_+$.  Apply $1-s$, which commutes with $F$: $\sum
+b_aF^aU_-=-\Sigma_+(F)U_-$.  One checks that
+$(1-F)(1-F^4)(\Sigma_++\Sigma_-)=G(F)$ with
+$G(F)=2-2F+F^2+F^3-2F^4+F^5-F^6$, and $G\equiv0$ modulo $F^2+2$; so
+$-\Sigma_+(F)U_-=\Sigma_-(F)U_-$, and by Lemma~\ref{lem:unique} and
+\eqref{eq:ordU} the word of $n$ is that of $-3/5$.  Apply $1+s$: we would need
+$(\Sigma_++\Sigma_-)(F)U_+=0$.  On $U_+$, $\Sigma_+=-1$ and
+$\Sigma_-=(2F-3)/5$ by \eqref{eq:quad}, so this says $(2F-8)U_+=0$.  Since
+$F-4$ and $F^2-2F+2$ are coprime over $\Q$, a Bézout relation would give
+$cU_+=0$ for a nonzero integer $c$; but a torsion point of the constant
+abelian variety $J$ over a field is constant, and $U_+$ is a nonzero formal
+point.  So $Z(n)\ne-Z_+$.
+\end{proof}
+
+\begin{lemma}\label{lem:complement}
+If $n$ is odd and $n\not\equiv-3\pmod{32}$, then $v(\Phi(Z(n)))\le23$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\ord(Z(n)+Z_+)\le16$ for every odd word $n$.}  If not, apply
+$1-s$: $\ord\bigl(\sum b_aF^aU_--\Sigma_-(F)U_-\bigr)>16$, and since
+$\ord(F^aU_-)=2^{a+1}$, the word of $n$ agrees with that of $-3/5$ in positions
+$0,\dots,3$ (Lemma~\ref{lem:unique}).  Apply $1+s$:
+$(1+s)(Z(n)+Z_+)=(\Sigma_-+\Sigma_+)(F)U_++O(32)$, the error coming from
+positions $a\ge4$.  Now $(\Sigma_-+\Sigma_+)(F)U_+=\tfrac15(2F-8)U_+$.  From
+\eqref{eq:quad}, $2X=-M^{-1}F^2X$ for $X$ in the subgroup generated by
+$U_+$, so $\ord(2X)=4\ord(X)$; hence $\ord(2FU_+)=16$ and $\ord(8U_+)=128$, so
+$\ord((2F-8)U_+)=16$.  Then $\ord((1+s)(Z(n)+Z_+))=16$, contradicting
+$\ord(Z(n)+Z_+)>16$.
+
+\emph{Step 2.}  Suppose $v(\Phi(Z(n)))\ge T$ with $T\ge24$.  Near the origin
+$\Phi=\epsilon'\cdot(\vt\circ\tau)$, so $v(\vt(W(n)))\ge T$; choosing formal
+coordinates $(z_1,\vt)$ with $z_1$ restricting to a parameter of $\iota(X)$,
+there is $P'\in X(\Ki)$ reducing to $O$ with $\ord(W(n)-\iota(P'))\ge T$.
+Pulling back invariant forms, the differentials (as multiples of $d\pi$)
+agree to order $T-1$:
+\[
+dx(P')\equiv dx(\Xi),\qquad x(P')\,dx(P')\equiv(x(\Xi)+1)\,dx(\Xi)
+\pmod{\pi^{T-1}d\pi}.
+\]
+As $dx(\Xi)$ has order $2$ and $x(P')$ valuation $-2$, we get
+$v(x(P')-x(\Xi)-1)\ge T-5$.  Let $y''=y(s\Xi)$; then
+$\delta=y(P')-y''$ satisfies $\delta^2+\delta=f(x(P'))-f(x(\Xi)+1)$ with
+$f=x^5+x+1$, of valuation at least $T-5-8$, the divided difference of $f$ at
+points of valuation $-2$ having valuation at least $-8$.  So one of $\delta$,
+$\delta+1$ has valuation at least $T-13$; that is, for the right choice
+$Q\in\{s\Xi,\overline{s\Xi}\}$, $v(y(P')-y(Q))\ge T-13$ and
+$v(x(P')-x(Q))\ge T-5$.  As $\partial(x^2/y)/\partial x=0$ and
+$\partial(x^2/y)/\partial y=x^2/y^2$ has valuation $6$, we get
+$v(\pi(P')-\pi(Q))\ge T-7$, hence $\ord(\iota(P')-\iota(Q))\ge T-7$ and
+$\ord(\tau(Z(n))\mp\tau(Z_+))\ge T-7$.  As $\tau$ is a formal automorphism,
+$\ord(Z(n)\mp Z_+)\ge T-7\ge17$.  The sign $+$ is excluded by Step~1, and the
+sign $-$ forces the word of $n$ to agree with that of $-3$ in positions
+$0,\dots,4$, that is, $n\equiv-3\pmod{32}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:resonant}}
+Let $n$ be odd, and for $k\ge6$ with $H_k(n)<\infty$ put
+$e_k=v(C_{2+k}(n))-H_k(n)$.  The preceding results give three cases:
+\begin{enumerate}[label=(\roman*)]
+\item $n=-3$: $e_k=2^{k+2}-2$ (Theorem~\ref{thm:ordinate});
+\item $n\equiv-3\pmod{32}$, $n\ne-3$, first differing at position $m\ge5$:
+$e_k=2^{k+2}-2$ for $k\le m-2$ and $e_k=2^m+2$ for $k\ge m-1$
+(Proposition~\ref{prop:near});
+\item $n\not\equiv-3\pmod{32}$: $e_k=v(\Phi(Z(n)))\le23$ for all $k\ge6$, by
+\eqref{eq:CoverA} and Lemma~\ref{lem:complement}, because
+$\lambda_{k+1}-\lambda_k\ge\lambda_k\ge2^{k-1}\ge32$.
+\end{enumerate}
+For $k\ge7$ with $H_{k+1}(n)<\infty$ the second difference of the ordinates
+$v_{2+k}=H_k+e_k$ is $\lambda_{k+1}+e_{k+1}-2e_k+e_{k-1}$, by
+Lemma~\ref{lem:sorting}.  It is positive where $e$ is constant or equal to
+$2^{k+2}-2$.  At the transition $k=m-2$ in case (ii) it equals
+$\tfrac{\mu}2+(\mu+2)-2(\mu-2)+(\tfrac\mu2-2)=4$, and at $k=m-1$ it is at
+least $2\mu-4>0$, as the atom after $2^{m-1}$ is at least $2\mu$.
+
+For the outgoing slopes, compare with $v_{2+k}/2=(H_k+e_k)/2$.  When
+$e_k=2^{k+2}-2$ (cases (i) and (ii) with $k\le m-2$), $\lambda_k=2^k$ and
+$(H_k+e_k)/2=4\cdot2^k-(3k+6)/2$, while
+$v_{2+k+1}-v_{2+k}=n_{k+1}+e_{k+1}-e_k\ge4\cdot2^k-3$.  At $k=m-1$ in case
+(ii), $H_{m-1}(n)<2\mu$, so $(H_k+e_k)/2<\tfrac32\mu+1$, while the outgoing
+slope is at least $n_m\ge2\mu$.  When $e_{k}=e_{k+1}\le\lambda_k$ (case (ii)
+with $k\ge m$, and case (iii)), $H_k<4\lambda_k$ by Lemma~\ref{lem:sorting},
+so $(H_k+e_k)/2<\tfrac52\lambda_k$, while the outgoing slope is
+$n_{k+1}\ge\lambda_{k+1}+\lambda_k\ge3\lambda_k$.  By
+Lemma~\ref{lem:vertices}, every point of degree $2+k\ge9$ is a vertex, so all
+edges after degree nine have horizontal length one.
+
+If $n=2^rn'$ with $n'$ odd, then $C_d(n)=C_d(n')^{2^r}$, which multiplies all
+ordinates by $2^r$ and preserves horizontal lengths.  If $n=0$, then
+$Z_0(u)$ is the reduction modulo $2$ of the numerator of the zeta function of
+$X$, because the number of ideals of degree $d$ is the coefficient of $u^d$
+in that numerator divided by $1-2u$; here $Z_0=1$.  Since $h=3$ is odd,
+$\Kh=\F_2((\pi))$.  This proves the first assertion of
+Theorem~\ref{thm:resonant}.
+
+For the second, Lemma~\ref{lem:signs} and \eqref{eq:Tpsi} show that among odd
+infinite words $\cT(n)=0$ exactly for $n=-3$; Theorem~\ref{thm:dichotomy} and
+Proposition~\ref{prop:counterexample} then show that the subcurvature
+estimate fails at an odd infinite word exactly when $n=-3$.  For
+$n=2^rn'$ the excess and the bounds $B_k$ scale by $2^r$ up to rounding,
+$e_k(n)=2^re_k(n')$ and $H_{k-1}(n)=2^rH_{k-1}(n')$, so the estimate holds at
+$n$ exactly when it holds at $n'$.  \qed
+
+\section{Genus at most two}\label{sec:genus2}
+
+In this section $q=2$ and $X$ has genus $g\le2$, with marking $\infty$.
+
+\subsection{A uniform cutoff in the absence of resonance}
+
+\begin{lemma}\label{lem:uniform}
+Let $g\ge1$, and suppose that $W(n)\notin\Th_*$ for every odd $n\in\Z_2$,
+finite or infinite.  Then there is $N$ such that for every $n\in\Z_2$ all
+edges of the Newton polygon of $Z_n$ after degree $N$ have horizontal length
+one.
+\end{lemma}
+
+\begin{proof}
+The map $n\mapsto Q(n)$ is continuous on the compact set of odd $2$-adic
+integers, and $\psi(Q(n))\ne0$ there by hypothesis, since $\psi$ is a local
+equation of $M^*\Th_*$.  As $v\circ\psi\circ Q$ is locally constant where
+$\psi\circ Q$ does not vanish, it is bounded: $v(\psi(Q(n)))\le U_X$ for all
+odd $n$.  For a finite prefix $n_k$ with $k\ge g$ atoms, \eqref{eq:prefix},
+\eqref{eq:ratio} and \eqref{eq:vA} give
+\[
+v\bigl(C_{g+k}(n_k)\bigr)-H_k=\Delta_B(n)+v(\psi(Q(n_k)))-v(\psi_B(Q(n_k)))
+\le c_X\lambda_g+U_X ,
+\]
+with $c_X=\sum_i\delta_{B,i}$, because $\psi_B$ is integral.  For the weight
+$n$ itself, the proof of Lemma~\ref{lem:stable} shows
+$v\bigl(C_{g+k}(n)-C_{g+k}(n_k)\bigr)\ge H_k+\min(\lambda_{k+1}/P_h,
+\lambda_{k+1}-\lambda_k)$, the first term coming from
+$\gamma_D^{\,n-n_k}\equiv1$ modulo $\pi^{\lambda_{k+1}/P_h}$.  Choose $K_X\ge
+g+2$ with
+\begin{equation}\label{eq:KX}
+2^{K_X-g}>8P_h(U_X+c_X+1).
+\end{equation}
+Since $\lambda_k\ge2^{k-g}\lambda_g$, for $k\ge K_X$ we get
+$0\le e_k(n)\le(U_X+c_X)\lambda_g$.  Then the second differences
+$\lambda_{k+1}+e_{k+1}-2e_k+e_{k-1}\ge\lambda_{k+1}-2(U_X+c_X)\lambda_g$ are
+positive for $k>K_X$, and the outgoing slope $n_{k+1}+e_{k+1}-e_k\ge
+H_k-(U_X+c_X)\lambda_g$ exceeds $(H_k+(U_X+c_X)\lambda_g)/2$, because
+$n_{k+1}\ge H_k$ by Lemma~\ref{lem:sorting} and $H_k\ge\lambda_k>
+3(U_X+c_X)\lambda_g$.  Lemma~\ref{lem:vertices} applies from degree
+$g+K_X+1$ on.  Even weights reduce to odd ones by $C_d(2^rn')=
+C_d(n')^{2^r}$, and $Z_0$ is a polynomial of degree at most $2g$.
+\end{proof}
+
+\subsection{The elementary cases}\label{sec:elementary}
+\emph{Genus zero.}  Here $h=1$, $\delta=0$ and $C_k(n)=A_{0,k}$ up to terms of
+higher valuation, with $v(C_k(n))=H_k(n)$ for every $k$; by
+Lemma~\ref{lem:sorting} and Lemma~\ref{lem:vertices} all edges have length
+one.  This is the theorem of Wan, Diaz-Vargas, Poonen and Sheats for
+$\F_2[\theta]$ \cite{Wan,DiazVargas,Sheats}.
+
+\emph{Class number one.}  If $h=1$ there is one class, $D=0$.  The slot costs
+$k-i+\delta_{0,i}$ are strictly decreasing in $i$, because
+$\delta_{0,i+1}\le\delta_{0,i}$; the argument of Lemma~\ref{lem:sorting} shows
+that the term of least valuation in \eqref{eq:allocation} is unique, so
+\[
+v\bigl(C_{g+k}(n)\bigr)=H_k(n)+\Delta_0(n)\qquad(k\ge g).
+\]
+The excess is constant and at most $c_X\lambda_g$, and the argument of
+Lemma~\ref{lem:uniform} with $U_X=0$ gives a uniform cutoff.  In genus one
+this case contains the curve of Böckle \cite{Boeckle} and in genus two the
+curve $y^2+y=x^5+x^3+1$.
+
+\emph{Genus one.}  Here $\Th$ is a point, so $\Th_*$ is a point $c\in H$.  If
+$W(n)=c$ for an odd word, then $W(n)$ is constant and so is
+$\Mv W(n)=MZ(n)$; but $(MZ(n))^*\omega=Z(n)^*\omega=P^*\omega\ne0$ for the
+invariant form $\omega$, because $dM=1$, $dF=0$ and $n$ is odd.  So there is no
+resonance, and Lemma~\ref{lem:uniform} applies.
+
+\emph{Genus two with $h-N_1$ odd, $N_1=\#X(\F_2)$.}  A class $D\in H$ is
+non-generic, that is, $\ell(D+\infty)>0$, exactly when $D=Q-\infty$ for some
+$Q\in X(\F_2)$, so there are $N_1$ such classes.  A generic class has
+$\ell(D+2\infty)=1$ (otherwise $D\sim K_X-2\infty$ and $\ell(D+\infty)=
+\ell(K_X-\infty)=1$), hence pole sequence $2,3,4,\dots$ and $\Delta_D=0$; a
+non-generic class has $a_{D,0}\le1$, so $\Delta_D\ge\lambda_1>0$.  Every
+nonzero element of $\Ki$ and every $1$-unit has leading coefficient $1$, so by
+\eqref{eq:congruence} $\pi^{-H_k}C_{g+k}(n)$ is congruent to $h-N_1$ modulo
+elements of positive valuation, for every infinite word and every $k\ge2$;
+with \eqref{eq:prefix}, the same holds for finite words.  If $h-N_1$ is odd,
+then $v(C_{2+k}(n))=H_k(n)$ for every $k\ge2$ with $H_k(n)<\infty$, and
+Lemmas~\ref{lem:sorting} and~\ref{lem:vertices} give the conclusion from
+degree five on.
+
+\begin{remark}
+The number of ideals of degree two is congruent to $h-N_1$ modulo $2$, and is
+the coefficient of $u^2$ in the numerator of the zeta function modulo $2$;
+so $h-N_1$ is odd exactly when $X$ is ordinary.  These curves are covered by
+\cite[Theorem~1.5]{KMU}; the short argument above is included for
+completeness.
+\end{remark}
+
+\subsection{Branch configurations}
+The canonical map exhibits $X$ as a separable double cover of $\mathbb P^1$
+over $\F_2$, given by an Artin--Schreier equation $y^2+y=R(x)$ whose
+geometric poles of odd orders $m_i$ satisfy $\sum_i(m_i+1)=6$; so there are
+one, two or three geometric branch points.  Every nonzero point of
+$J[2](\overline\F_2)$ is a difference of two distinct branch points, and the
+$p$-rank of $J$ is the number of branch points minus one.  The parity of $N_1$
+is that of the number of rational branch points.
+\begin{itemize}
+\item One branch point: $J[2](\overline\F_2)=0$, so $h$ is odd; the branch
+point is rational, so $N_1$ is odd.
+\item Two branch points: their pole orders $1$ and $3$ differ, so both are
+rational, their difference is a rational point of order two, $h$ is even and
+$N_1$ is even.
+\item Three branch points: $h$ is even exactly when Frobenius fixes a branch
+point, and in all three Frobenius types $h-N_1$ is odd.
+\end{itemize}
+So $h-N_1$ is even exactly in the one- and two-branch cases, which remain.
+
+\subsection{Two branch points: no resonance}
+Here $J$ has $p$-rank one.  $V$ has degree four, and it is not étale, since
+$\ker V\subset J[2]$ would otherwise give four geometric points of order
+dividing two; so $dV$ is singular.  As $h$ is even, $\ker\Mv$ has an
+infinitesimal part, so $d\Mv=1-dV$ is singular too; it is not zero, since
+then $dV=1$.  Hence $\rank(d\Mv)=1$.
+
+Suppose $W(n)\in\Th_*$ for an odd word.  The curve $\Th_*$ is a translate of
+the Abel curve, and the restriction of invariant forms to it is an
+isomorphism onto its regular differentials; a nonzero form in the image of
+$(\Mv)^*$ therefore restricts nontrivially, so $\Mv$ restricted to $\Th_*$ is
+generically separable onto its image $\Mv(\Th_*)$.  The point $\Mv W(n)=
+MZ(n)$ of $\Mv(\Th_*)$ is a $\Ki$-point that is not constant, hence a generic
+point, over which the fibre is étale; so $W(n)$, which is purely inseparable
+over $\Ki$, lies in $J(\Ki)$.  Take $\omega\ne0$ with $(\Mv)^*\omega=0$.
+Then $(MZ(n))^*\omega=W(n)^*(\Mv)^*\omega=0$, but $(MZ(n))^*\omega=
+P^*\omega\ne0$.  So there is no resonance, and Lemma~\ref{lem:uniform} applies.
+
+\subsection{One branch point: reduction to four curves}
+After a change of coordinate over $\F_2$ moving the branch point to $x=\infty$
+and Artin--Schreier reduction, $X$ is
+\begin{equation}\label{eq:normalform}
+y^2+y=x^5+ax^3+bx+c,\qquad a,b,c\in\F_2,
+\end{equation}
+with $O$ the point above $x=\infty$, a rational Weierstrass point.  The
+substitution $x\mapsto x+1$ changes $(a,b,c)$ to $(a,b,c+1+a+b)$.  Here $h$
+is odd, $\Th=\iota_O(X)+(\infty-O)$, so $\{\Th_D\}$ is the set of
+$H$-translates of the symmetric divisor $\iota_O(X)$ and
+$\Th_*=\iota_O(X)$ by Theorem~\ref{thm:duallang}, for every marking $\infty$.
+
+The forms $dx$ and $x\,dx$ form a basis of $H^0(X,\Omega^1)$, with
+$\mathcal C(dx)=0$ and $\mathcal C(x\,dx)=dx$.  The Verschiebung acts on
+invariant forms through the Cartier operator \cite{Oda},
+so $(d\Mv)^*=1-\mathcal C$ and, as $\mathcal C^2=0$ and $dM=1$,
+\[
+\tau^*(dx)=dx,\qquad \tau^*(x\,dx)=x\,dx+dx .
+\]
+If $W(n)=\iota_O(P')$ for an odd word, the comparison of pullbacks in the
+proof of Lemma~\ref{lem:signs} gives
+\begin{equation}\label{eq:xshift}
+x(P')=x(\Xi)+1 .
+\end{equation}
+If $\infty\ne O$, then $x(\Xi)$ is integral at the marking while $x(P')$ has a
+pole, since $P'$ reduces to $O$; so there is no resonance.  If $\infty=O$,
+then with $f(x)=x^5+ax^3+bx+c$,
+\[
+f(x+1)-f(x)=\bigl(x^2+(1+a)x\bigr)^2+\bigl(x^2+(1+a)x\bigr)+1+a+b,
+\]
+so $w=y(P')+y(\Xi)+x(\Xi)^2+(1+a)x(\Xi)$ satisfies $w^2+w=1+a+b$ in
+$\F_2((\pi))$.  As $w^2+w=1$ has no solution there, a resonance needs
+$1+a+b=0$, and then $P'\in\{s\Xi,\overline{s\Xi}\}$ for the automorphism
+$s(x,y)=(x+1,\ y+x^2+(1+a)x)$, so $W(n)=\pm sP$.  For $a=0$, $s^2=1$; for
+$a=1$, $s^2$ is the hyperelliptic involution, which acts as $[-1]$ on $J$.
+The four curves with $1+a+b=0$ are:
+\begin{center}
+\begin{tabular}{ccccc}
+$(a,b,c)$ & equation & $N_1$ & $\#X(\F_4)$ & $h$\\ \hline
+$(0,1,1)$ & $y^2+y=x^5+x+1$ & $1$ & $9$ & $3$\\
+$(0,1,0)$ & $y^2+y=x^5+x$ & $5$ & $9$ & $15$\\
+$(1,0,1)$ & $y^2+y=x^5+x^3+1$ & $1$ & $5$ & $1$\\
+$(1,0,0)$ & $y^2+y=x^5+x^3$ & $5$ & $5$ & $13$
+\end{tabular}
+\end{center}
+The first is the resonant curve (Theorem~\ref{thm:resonant}) and the third has
+class number one (Section~\ref{sec:elementary}).
+
+\subsection{\texorpdfstring{The quadratic twist, $h=15$}{The quadratic twist, h = 15}}
+For $y^2+y=x^5+x$, which is the quadratic twist of the resonant curve by the
+hyperelliptic involution, Frobenius becomes $-F$ on the common Jacobian over
+$\F_4$ while $s$ is unchanged, so $F+V=-(1+s)$; the point count $N_1=5$
+confirms the trace $-2$.  With $U_\mp=(1\mp s)P$,
+\[
+(F^2+2)U_-=0,\qquad (F^2+2F+2)U_+=0 .
+\]
+A resonance $W(n)=\pm sP$ means $MZ(n)=\pm\Mv sP$.  On $U_-$, where $s=-1$
+and $V=-F$, this reads $(1-F)\Sigma(F)U_-=\mp(1+F)U_-$ for the digit series
+$\Sigma$ of $n$, which by Lemma~\ref{lem:unique} forces $\Sigma=\Sigma_+$ for
+the sign $+$ and $\Sigma=\Sigma_-$ for the sign $-$, exactly as in
+Lemma~\ref{lem:signs}.  On $U_+$, where $s=1$, $V=-2-F$ and $\Mv=3+F$: for
+$\Sigma_+$, $(1-F)\Sigma_+(F)=-3F-1$, which differs from $3+F$ by $4(1+F)$;
+for $\Sigma_-$, $F^4=-4$ and $F^3=2F+4$ give $5(1-F)\Sigma_-(F)=9+F$, which
+differs from $-5(3+F)$ by $24+6F$.  Both $1+F$ and $4+F$ are coprime to
+$F^2+2F+2$ over $\Q$, so neither difference kills the nonzero formal point
+$U_+$.  There is no resonance, and Lemma~\ref{lem:uniform} applies.
+
+\subsection{\texorpdfstring{The curve with $h=13$}{The curve with h = 13}}
+For $y^2+y=x^5+x^3$, the counts give the Frobenius polynomial
+\[
+F^4+2F^3+2F^2+4F+4=0,\qquad t^2+2t-2=0\quad(t=F+V).
+\]
+The quartic is irreducible over $\Q$ and has no real roots, so $\Q(F)$ is a
+quartic CM field and $\End(J)\otimes\Q=\Q(F)$ by Tate's theorem
+\cite{Tate}.
+The automorphism $s(x,y)=(x+1,y+x^2)$ satisfies $s^2=-1$, so $s=\pm s_0$ with
+\[
+s_0=F^2+t+1=\tfrac12(F-V)t=-\tfrac12F^3-1,\qquad s_0^2=-1,\qquad
+\Mv s_0=2F^2+F+2V+1=-F^3-F-3 .
+\]
+If $W(n)=\pm sP$, then $MZ(n)=\pm\Mv sP$ is algebraic over $K$, and so is
+$Z(n)$, $M$ being étale; by Lemma~\ref{lem:christol} the word of $n$ is
+eventually periodic, so its digit series is $\Sigma(F)=G_0(F)/(1-F^j)$ with
+$G_0\in\Z[F]$.  Clearing the denominator gives an identity of endomorphisms,
+because the Abel image of the generic point generates $J$; so in
+$\cO_j=\Z[F][(1-F^j)^{-1}]\subset\Q(F)$,
+\[
+(1-F)\Sigma(F)=\varepsilon(-F^3-F-3),\qquad\varepsilon=\pm1 .
+\]
+Since $1-F^j\equiv1$ modulo $F$, we have $\cO_j/F\cO_j=\Z[F]/(F)=\Z/4$.  Let
+$\Sigma_i=\sum_{a\ge0}b_{i+a}F^a\in\cO_j$ be the tails and
+$B_i=(1-F)\Sigma_i$.  Then $B_i\equiv\Sigma_i\equiv b_i$ modulo $F$, and
+$B_{i+1}=(B_i-b_i(1-F))/F$.  So the residues of all $B_i$ in $\Z/4$ must lie
+in $\{0,1\}$.  For $\varepsilon=-1$, $B_0=F^3+F+3$ has residue $3$.  For
+$\varepsilon=+1$, $B_0=-F^3-F-3$ has residue $1$, so $b_0=1$ and, using
+$4/F=-(F^3+2F^2+2F+4)$, $B_1=F^3+F^2+2F+4$, with residue $0$; then
+$B_2=-F^3-F^2-F-2$, with residue $2$.  Both signs are impossible, there is no
+resonance, and Lemma~\ref{lem:uniform} applies.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Genus zero and class number one are treated in Section~\ref{sec:elementary},
+genus one there as well, and in genus two the case $h-N_1$ odd there too.
+Otherwise $X$ has one or two branch points.  With two, or with one and a
+marking $\infty\ne O$, or with one and $1+a+b=1$, there is no resonance, and
+Lemma~\ref{lem:uniform} gives $N_X$.  The four curves with $1+a+b=0$ and
+$\infty=O$ are the resonant curve, with $N_X=9$ by
+Theorem~\ref{thm:resonant}, the twist and the curve with $h=13$, which have
+no resonance, and a curve of class number one.  In every case the zeros
+beyond the bound are simple, with distinct absolute values, in $\Kh$, by the
+Newton polygon theorem over $\Kh$.
+
+For infinite words, in every non-resonant case $\cT(n)\ne0$ for all odd $n$
+by \eqref{eq:Tpsi}, and in the elementary cases the excess is constant; so
+the subcurvature estimate holds, also for even $n$ by scaling.  On the
+resonant curve it fails exactly at $n=-3\cdot2^r$
+(Theorem~\ref{thm:resonant}), and there the ordinates are $2^r$ times those of
+Theorem~\ref{thm:ordinate}.  The resonant marked curve is unique up to
+isomorphism, since $X(\F_2)=\{O\}$ and the four curves in the table are
+pairwise non-isomorphic.  \qed
+
+\section{Prime fields}\label{sec:prime}
+
+Let $q=p$ be prime and $d_0=p-1$, and let $n\in\Z_p$ be an infinite word.  List
+its atoms as $\lambda_1\le\lambda_2\le\cdots$; each value occurs at most $d_0$
+times.  Put
+\[
+T_k=\sum_{j\le d_0k}\lambda_j,\qquad w_k=T_k-T_{k-1},\qquad
+G_k=\bigl(1-\tfrac1p\bigr)\lambda_{d_0k+1}.
+\]
+
+\begin{lemma}\label{lem:primesort}
+For $k\ge g$ and every class $D$, the minimum of
+$\sum_{i<k}(k-i+\delta_{D,i})a_i$ over the allocations of
+\eqref{eq:allocation} is attained exactly by the allocations whose required
+bin $i$ holds the multiset of values of the block
+$\lambda_{d_0i+1},\dots,\lambda_{d_0(i+1)}$; their total coefficient is a
+scalar $\kappa_k(n)\in\F_p^\times$ independent of $D$.  Moreover
+$H_k(n)=\sum_{a=1}^kT_a$, $H_{k+1}-2H_k+H_{k-1}=w_{k+1}$, and every allocation
+whose required bins do not hold, as a multiset of values, the first $d_0k$
+atoms has $W_k\ge H_k+G_k$.
+\end{lemma}
+
+\begin{proof}
+Each required bin holds a positive multiple of $d_0$ atoms.  Write
+$W_k(\mathbf a)=\sum_{a=1}^kS_a$, where $S_a$ is the total of the first $a$
+bins; $S_a$ involves at least $d_0a$ atoms, so $S_a\ge T_a$, and $W_k\ge
+\sum_aT_a$, with equality exactly for the block allocation.  The slot costs
+$k-i+\delta_{D,i}$ are strictly decreasing in $i$, since
+$\delta_{D,i+1}\le\delta_{D,i}$, so the same allocations minimize the cost
+with pole defects.  Their coefficient is the product of the signs $(-1)^k$
+and of multinomial coefficients that depend only on how the digits of $n$ are
+split among the blocks, nonzero by Lucas.  If the required multiset $\mathcal
+R$ is not the multiset $\mathcal R_0$ of the first $d_0k$ atoms, either
+$\mathcal R$ has more than $d_0k$ atoms and $S_k\ge T_k+\lambda_{d_0k+1}$, or it
+has $d_0k$ atoms and then every value in $\mathcal R\setminus\mathcal R_0$ is
+a power of $p$ at least $\lambda_{d_0k+1}$ and strictly larger than every
+value in $\mathcal R_0\setminus\mathcal R$, so the exchange costs at least
+$(1-\tfrac1p)\lambda_{d_0k+1}$.  In both cases $W_k-H_k\ge S_k-T_k\ge G_k$.
+\end{proof}
+
+Let $A_{D,k}(T_k)=C_{D,g+k}(T_k)$ be the class coefficient at the finite
+weight $T_k$, and put
+\begin{equation}\label{eq:EDprime}
+E_{D,k}=\frac{\pi^{-H_k}\gamma_D^{-T_k}}{\kappa_k(T_k)}A_{D,k}(T_k).
+\end{equation}
+By Lemma~\ref{lem:primesort}, $v(E_{D,k})=\sum_{i<g}\delta_{D,i}w_{i+1}$ for
+$k\ge g$.
+
+\begin{lemma}\label{lem:primestable}
+For $k\ge g$, $v(E_{D,k+1}-E_{D,k})\ge G_k$, so $E_{D,k}\to E_D(n)$ with
+$v(E_D(n)-E_{D,k})\ge G_k$, and
+\begin{equation}\label{eq:primelimit}
+\frac{\pi^{-H_k}C_{g+k}(n)}{\kappa_k(n)}\equiv\cT(n):=\sum_D\gamma_D^{\,n}
+E_D(n)\pmod{\{v\ge G_k\}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the weight $n$, the allocations whose required multiset is $\mathcal R_0$
+share the residual and differ only in how $\mathcal R_0$ is distributed; their
+multinomial coefficients factor through the binomial coefficient selecting
+$\mathcal R_0$ from the digits of $n$, which is the ratio
+$\kappa_k(n)/\kappa_k(T_k)$.  Hence their sum is
+$\kappa_k(n)\kappa_k(T_k)^{-1}u_{D,k}^{\,n-T_k}A_{D,k}(T_k)$, and
+$u_{D,k}^{\,n-T_k}=\gamma_D^{\,n-T_k}(1+O(\lambda_{d_0k+1}))$ because $n-T_k$
+is a sum of atoms of value at least $\lambda_{d_0k+1}$.  All other allocations
+have excess at least $G_k$ by Lemma~\ref{lem:primesort}.  This gives
+$\pi^{-H_k}C_{D,g+k}(n)/\kappa_k(n)\equiv\gamma_D^{\,n}E_{D,k}$ modulo $G_k$.
+
+For the comparison of $E_{D,k+1}$ with $E_{D,k}$, consider the weight
+$T_{k+1}$ with $k+1$ required bins, each of which then holds exactly $d_0$
+atoms.  If the first $k$ bins do not hold $\mathcal R_0$, the prefix
+argument of Lemma~\ref{lem:primesort} gives excess at least $G_k$.  If they
+do, the last bin holds the last block, of total $w_{k+1}$; the common
+multinomial scalar cancels in the normalization, and since $H_{k+1}=H_k+
+T_k+w_{k+1}$ and $a_{D,k}=g+k$, the normalized sum of these terms is
+$E_{D,k}(\pi^{g+k}f_{D,k})^{w_{k+1}}=E_{D,k}(1+O(\lambda_{d_0k+1}))$.  So
+$v(E_{D,k+1}-E_{D,k})\ge G_k$; as $G_k$ is nondecreasing and tends to
+infinity, the limit exists with the stated rate, and \eqref{eq:primelimit}
+follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+If $\cT(n)\ne0$, then by \eqref{eq:primelimit} $v(C_{g+k}(n))-H_k(n)=
+v(\cT(n))$ as soon as $G_k>v(\cT(n))$.  Suppose $\cT(n)=0$, so the excess is
+at least $G_k$.  Let $\Lambda=\lambda_{d_0(k-1)}$ be the largest atom in
+$T_{k-1}$.  The $i$-th largest of these atoms ($i\ge0$) has value at most
+$\Lambda p^{-\lfloor i/d_0\rfloor}$ and coefficient
+$1+\lfloor i/d_0\rfloor$ in $H_{k-1}=\sum_{a<k}T_a$, so
+\[
+H_{k-1}\le d_0\Lambda\sum_{j\ge0}(j+1)p^{-j}=\frac{p^2}{p-1}\Lambda .
+\]
+The index $d_0k+1$ exceeds $d_0(k-1)$ by $p$, and at most $d_0$ atoms share
+the value $\Lambda$, so $\lambda_{d_0k+1}\ge p\Lambda$ and $G_k\ge(p-1)\Lambda
+\ge\bigl(\tfrac{p-1}p\bigr)^2H_{k-1}\ge\tfrac49H_{k-1}$ for $p\ge3$.  For
+$p=2$, Corollary~\ref{cor:twoways} gives the excess bound
+$\lambda_{k+1}-\lambda_k>\tfrac12H_{k-1}$.
+\end{proof}
+
+\section*{Declaration of generative AI assistance}
+
+The author used Claude (Anthropic) and ChatGPT/Codex (OpenAI) as research and
+software-assistance tools for exploratory mathematics, computation,
+manuscript organization, prior-work searches, and language editing.  The
+AI-assisted workflow included automated checking of parts of the arguments
+and automated prior-work searches; these were automated checks, not human
+peer review.  The author reviewed and approved the final manuscript and
+accepts full responsibility for its contents.
+
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+J.-P.~Allouche and J.~Shallit,
+\newblock \emph{Automatic Sequences: Theory, Applications, Generalizations},
+\newblock Cambridge University Press, Cambridge, 2003.
+
+\bibitem{Boeckle}
+G.~Böckle,
+\newblock The distribution of the zeros of the Goss zeta-function for
+$A=\mathbb F_2[x,y]/(y^2+y+x^3+x+1)$,
+\newblock \emph{Math.\ Z.} \textbf{275} (2013), no.~3--4, 835--861.
+
+\bibitem{Christol}
+G.~Christol,
+\newblock Ensembles presque périodiques $k$-reconnaissables,
+\newblock \emph{Theoret.\ Comput.\ Sci.} \textbf{9} (1979), 141--145.
+
+\bibitem{CKMR}
+G.~Christol, T.~Kamae, M.~Mendès France and G.~Rauzy,
+\newblock Suites algébriques, automates et substitutions,
+\newblock \emph{Bull.\ Soc.\ Math.\ France} \textbf{108} (1980), 401--419.
+
+\bibitem{DiazVargas}
+J.~Diaz-Vargas,
+\newblock On zeros of characteristic $p$ zeta function,
+\newblock \emph{J.\ Number Theory} \textbf{117} (2006), no.~2, 241--262.
+
+\bibitem{Goss-book}
+D.~Goss,
+\newblock \emph{Basic Structures of Function Field Arithmetic},
+\newblock Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~35,
+Springer-Verlag, Berlin, 1996.
+
+\bibitem{Goss-RH}
+D.~Goss,
+\newblock A Riemann hypothesis for characteristic $p$ $L$-functions,
+\newblock \emph{J.\ Number Theory} \textbf{82} (2000), no.~2, 299--322.
+
+\bibitem{KMU}
+J.~Kramer-Miller and J.~Upton,
+\newblock Zeros of the Goss zeta function,
+\newblock preprint, arXiv:2312.01264 (2023).
+
+\bibitem{Lang-Diophantine}
+S.~Lang,
+\newblock \emph{Fundamentals of Diophantine Geometry},
+\newblock Springer-Verlag, New York, 1983.
+
+\bibitem{Milne-JV}
+J.~S.~Milne,
+\newblock Jacobian varieties,
+\newblock in \emph{Arithmetic Geometry} (G.~Cornell and J.~H.~Silverman,
+eds.), Springer-Verlag, New York, 1986, 167--212.
+
+\bibitem{Mumford-AV}
+D.~Mumford,
+\newblock \emph{Abelian Varieties},
+\newblock Tata Institute of Fundamental Research Studies in Mathematics,
+vol.~5, Oxford University Press, London, 1970.
+
+\bibitem{Oda}
+T.~Oda,
+\newblock The first de Rham cohomology group and Dieudonné modules,
+\newblock \emph{Ann.\ Sci.\ École Norm.\ Sup.\ (4)} \textbf{2} (1969),
+63--135.
+
+\bibitem{Qiu}
+Y.~Qiu,
+\newblock \emph{On the zero distribution of special values of Goss zeta
+functions},
+\newblock Dissertation, Ruprecht-Karls-Universität Heidelberg, 2016;
+doi:10.11588/heidok.00020926.
+
+\bibitem{Serre-topologie}
+J.-P.~Serre,
+\newblock Sur la topologie des variétés algébriques en caractéristique $p$,
+\newblock in \emph{Symposium Internacional de Topología Algebraica}, Mexico
+City, 1958, 24--53.
+
+\bibitem{Sheats}
+J.~T.~Sheats,
+\newblock The Riemann hypothesis for the Goss zeta function for
+$\mathbb F_q[T]$,
+\newblock \emph{J.\ Number Theory} \textbf{71} (1998), no.~1, 121--157.
+
+\bibitem{Tate}
+J.~Tate,
+\newblock Endomorphisms of abelian varieties over finite fields,
+\newblock \emph{Invent.\ Math.} \textbf{2} (1966), 134--144.
+
+\bibitem{Wan}
+D.~Wan,
+\newblock On the Riemann hypothesis for the characteristic $p$ zeta function,
+\newblock \emph{J.\ Number Theory} \textbf{58} (1996), no.~1, 196--212.
+
+\end{thebibliography}
+
+\end{document}
